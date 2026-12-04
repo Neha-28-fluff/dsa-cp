@@ -1,5 +1,5 @@
 id,topic,pattern,track,problem,source,url,difficulty,status,confidence,solved_on,last_revised,next_revision,time_min,file
-arr-two-sum,Arrays,hash lookup,dsa,Two Sum,LC,https://leetcode.com/problems/two-sum/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-two-sum.py
+arr-two-sum,Arrays,hash lookup,dsa,Two Sum,LC,https://leetcode.com/problems/two-sum/,Easy,done,4,2026-12-04,2026-12-04,2026-12-18,5,~/learn/goals/dsa-cp/dsa/array/arr-two-sum.py
 hash-longest-consecutive,Hashing,hash set,dsa,Longest Consecutive Sequence,LC,https://leetcode.com/problems/longest-consecutive-sequence/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-longest-consecutive.py
 arr-best-time-stock,Arrays,running min,dsa,Best Time to Buy and Sell Stock,LC,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-best-time-stock.py
 arr-majority-ii,Arrays,Boyer-Moore,dsa,Majority Element II,LC,https://leetcode.com/problems/majority-element-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-majority-ii.py
