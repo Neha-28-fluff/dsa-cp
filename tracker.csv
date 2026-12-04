@@ -1,0 +1,94 @@
+id,topic,pattern,track,problem,source,url,difficulty,status,confidence,solved_on,last_revised,next_revision,time_min,file
+arr-two-sum,Arrays,hash lookup,dsa,Two Sum,LC,https://leetcode.com/problems/two-sum/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-two-sum.py
+hash-longest-consecutive,Hashing,hash set,dsa,Longest Consecutive Sequence,LC,https://leetcode.com/problems/longest-consecutive-sequence/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-longest-consecutive.py
+arr-best-time-stock,Arrays,running min,dsa,Best Time to Buy and Sell Stock,LC,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-best-time-stock.py
+arr-majority-ii,Arrays,Boyer-Moore,dsa,Majority Element II,LC,https://leetcode.com/problems/majority-element-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-majority-ii.py
+arr-next-permutation,Arrays,index math,dsa,Next Permutation,LC,https://leetcode.com/problems/next-permutation/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-next-permutation.py
+arr-set-matrix-zeroes,Arrays,in-place markers,dsa,Set Matrix Zeroes,LC,https://leetcode.com/problems/set-matrix-zeroes/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-set-matrix-zeroes.py
+arr-spiral-matrix,Arrays,boundary upkeep,dsa,Spiral Matrix,LC,https://leetcode.com/problems/spiral-matrix/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-spiral-matrix.py
+sort-merge-quick,Sorting,divide & conquer,dsa,Merge Sort + Quick Sort (implement),A2Z,https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sort-merge-quick.py
+arr-product-except-self,Arrays,prefix-suffix products,dsa,Product of Array Except Self,LC,https://leetcode.com/problems/product-of-array-except-self/,Medium,shaky,2,2026-11-18,2026-11-18,2026-11-20,5,~/learn/goals/dsa-cp/dsa/array/arr-product-except-self.py
+arr-maximum-product-subarray,Arrays,prefix product,dsa,Maximum Product Subarray,LC,https://leetcode.com/problems/maximum-product-subarray/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-maximum-product-subarray.py
+hash-group-anagrams,Hashing,key by sorted/count,dsa,Group Anagrams,LC,https://leetcode.com/problems/group-anagrams/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-group-anagrams.py
+hash-subarray-sum-k,Hashing,prefix + count map,dsa,Subarray Sum Equals K,LC,https://leetcode.com/problems/subarray-sum-equals-k/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-subarray-sum-k.py
+arr-maximum-subarray,Arrays,Kadane,dsa,Maximum Subarray,LC,https://leetcode.com/problems/maximum-subarray/,Medium,done,3,2026-11-19,2026-11-19,2026-11-26,2,~/learn/goals/dsa-cp/dsa/array/arr-maximum-subarray.py
+bs-lower-upper,Binary Search,bounds,dsa,Lower/Upper Bound + First/Last Occurrence,LC,https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-lower-upper.py
+bs-search-rotated,Binary Search,rotated array,dsa,Search in Rotated Sorted Array,LC,https://leetcode.com/problems/search-in-rotated-sorted-array/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-search-rotated.py
+bs-min-rotated,Binary Search,rotated array,dsa,Find Minimum in Rotated Sorted Array,LC,https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-min-rotated.py
+bs-sqrt,Binary Search,BS on answer,dsa,Sqrt(x),LC,https://leetcode.com/problems/sqrtx/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-sqrt.py
+bs-koko,Binary Search,BS on answer,dsa,Koko Eating Bananas,LC,https://leetcode.com/problems/koko-eating-bananas/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-koko.py
+bs-ship-packages,Binary Search,BS on answer,dsa,Capacity to Ship Packages Within D Days,LC,https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-ship-packages.py
+bs-median-two,Binary Search,partition invariant,dsa,Median of Two Sorted Arrays,LC,https://leetcode.com/problems/median-of-two-sorted-arrays/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-median-two.py
+stack-valid-parentheses,Stacks & Queues,stack matching,dsa,Valid Parentheses,LC,https://leetcode.com/problems/valid-parentheses/,Easy,done,3,2026-11-18,2026-11-19,2026-11-26,12,~/learn/goals/dsa-cp/dsa/stacks and queues/stack-valid-parentheses.py
+stack-min-stack,Stacks & Queues,design (aux stack),dsa,Min Stack,LC,https://leetcode.com/problems/min-stack/,Medium,shaky,2,2026-11-19,2026-11-19,2026-11-21,15,~/learn/goals/dsa-cp/dsa/stacks and queues/stack-min-stack.py
+stack-next-greater-element-i,Stacks & Queues,monotonic stack,dsa,Next Greater Element I,LC,https://leetcode.com/problems/next-greater-element-i/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-next-greater-element-i.py
+stack-daily-temperatures,Stacks & Queues,monotonic stack,dsa,Daily Temperatures,LC,https://leetcode.com/problems/daily-temperatures/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-daily-temperatures.py
+stack-largest-rectangle,Stacks & Queues,monotonic stack,dsa,Largest Rectangle in Histogram,LC,https://leetcode.com/problems/largest-rectangle-in-histogram/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-largest-rectangle.py
+stack-sliding-window-max,Stacks & Queues,monotonic deque,dsa,Sliding Window Maximum,LC,https://leetcode.com/problems/sliding-window-maximum/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-sliding-window-max.py
+stack-asteroid-collision,Stacks & Queues,stack simulation,dsa,Asteroid Collision,LC,https://leetcode.com/problems/asteroid-collision/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-asteroid-collision.py
+stack-queue-using-stacks,Stacks & Queues,design,dsa,Implement Queue using Stacks,LC,https://leetcode.com/problems/implement-queue-using-stacks/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-queue-using-stacks.py
+str-longest-palindromic,Strings,expand around center,dsa,Longest Palindromic Substring,LC,https://leetcode.com/problems/longest-palindromic-substring/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/str-longest-palindromic.py
+str-longest-common-prefix,Strings,vertical scan,dsa,Longest Common Prefix,LC,https://leetcode.com/problems/longest-common-prefix/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/str-longest-common-prefix.py
+str-atoi,Strings,parsing,dsa,String to Integer (atoi),LC,https://leetcode.com/problems/string-to-integer-atoi/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/str-atoi.py
+str-roman-to-int,Strings,hash map,dsa,Roman to Integer,LC,https://leetcode.com/problems/roman-to-integer/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/str-roman-to-int.py
+rec-subsets,Recursion,include/exclude,dsa,Subsets,LC,https://leetcode.com/problems/subsets/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/rec-subsets.py
+rec-combination-sum,Recursion,backtracking,dsa,Combination Sum,LC,https://leetcode.com/problems/combination-sum/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/rec-combination-sum.py
+rec-permutations,Recursion,backtracking,dsa,Permutations,LC,https://leetcode.com/problems/permutations/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/rec-permutations.py
+rec-letter-combinations,Recursion,backtracking,dsa,Letter Combinations of a Phone Number,LC,https://leetcode.com/problems/letter-combinations-of-a-phone-number/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/rec-letter-combinations.py
+ll-reverse,Linked List,pointer reversal,dsa,Reverse Linked List,LC,https://leetcode.com/problems/reverse-linked-list/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-reverse.py
+ll-middle,Linked List,fast/slow,dsa,Middle of the Linked List,LC,https://leetcode.com/problems/middle-of-the-linked-list/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-middle.py
+ll-merge-two-sorted,Linked List,merge,dsa,Merge Two Sorted Lists,LC,https://leetcode.com/problems/merge-two-sorted-lists/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-merge-two-sorted.py
+ll-cycle-ii,Linked List,Floyd,dsa,Linked List Cycle II,LC,https://leetcode.com/problems/linked-list-cycle-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-cycle-ii.py
+ll-reorder-list,Linked List,fast-slow + reverse,dsa,Reorder List,LC,https://leetcode.com/problems/reorder-list/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-reorder-list.py
+ll-lru-cache,Linked List,design (hash + DLL),dsa,LRU Cache,LC,https://leetcode.com/problems/lru-cache/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/ll-lru-cache.py
+bit-single-number,Bit Manipulation,XOR,dsa,Single Number,LC,https://leetcode.com/problems/single-number/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bit-single-number.py
+bit-single-number-ii,Bit Manipulation,bit counting,dsa,Single Number II,LC,https://leetcode.com/problems/single-number-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bit-single-number-ii.py
+bit-counting-bits,Bit Manipulation,bit DP,dsa,Counting Bits,LC,https://leetcode.com/problems/counting-bits/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bit-counting-bits.py
+bit-min-flips,Bit Manipulation,XOR + popcount,dsa,Minimum Bit Flips to Convert Number,LC,https://leetcode.com/problems/minimum-bit-flips-to-convert-number/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bit-min-flips.py
+sw-longest-no-repeat,Sliding Window,variable window,dsa,Longest Substring Without Repeating Characters,LC,https://leetcode.com/problems/longest-substring-without-repeating-characters/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-longest-no-repeat.py
+sw-char-replacement,Sliding Window,window + count,dsa,Longest Repeating Character Replacement,LC,https://leetcode.com/problems/longest-repeating-character-replacement/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-char-replacement.py
+sw-max-ones-iii,Sliding Window,window + zeros,dsa,Max Consecutive Ones III,LC,https://leetcode.com/problems/max-consecutive-ones-iii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-max-ones-iii.py
+sw-min-window-substring,Sliding Window,window + need map,dsa,Minimum Window Substring,LC,https://leetcode.com/problems/minimum-window-substring/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-min-window-substring.py
+sw-container-water,Two Pointers,two pointers,dsa,Container With Most Water,LC,https://leetcode.com/problems/container-with-most-water/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-container-water.py
+sw-k-distinct,Sliding Window,at most K,dsa,Subarrays with K Different Integers,LC,https://leetcode.com/problems/subarrays-with-k-different-integers/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-k-distinct.py
+tree-traversals,Binary Trees,iterative traversals,dsa,Binary Tree Pre/In/Postorder (iterative),LC,https://leetcode.com/problems/binary-tree-inorder-traversal/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-traversals.py
+tree-level-order,Binary Trees,BFS levels,dsa,Binary Tree Level Order Traversal,LC,https://leetcode.com/problems/binary-tree-level-order-traversal/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-level-order.py
+tree-diameter,Binary Trees,height return,dsa,Diameter of Binary Tree,LC,https://leetcode.com/problems/diameter-of-binary-tree/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-diameter.py
+tree-balanced,Binary Trees,height + flag,dsa,Balanced Binary Tree,LC,https://leetcode.com/problems/balanced-binary-tree/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-balanced.py
+tree-lca,Binary Trees,post-order,dsa,Lowest Common Ancestor of a Binary Tree,LC,https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-lca.py
+tree-zigzag,Binary Trees,BFS + reverse,dsa,Binary Tree Zigzag Level Order Traversal,LC,https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-zigzag.py
+tree-max-path-sum,Binary Trees,gain,dsa,Binary Tree Maximum Path Sum,LC,https://leetcode.com/problems/binary-tree-maximum-path-sum/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-max-path-sum.py
+bst-validate,Binary Search Trees,inorder bounds,dsa,Validate Binary Search Tree,LC,https://leetcode.com/problems/validate-binary-search-tree/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bst-validate.py
+bst-kth-smallest,Binary Search Trees,inorder,dsa,Kth Smallest Element in a BST,LC,https://leetcode.com/problems/kth-smallest-element-in-a-bst/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bst-kth-smallest.py
+bst-lca,Binary Search Trees,BST search,dsa,Lowest Common Ancestor of a BST,LC,https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bst-lca.py
+bst-iterator,Binary Search Trees,stack inorder,dsa,Binary Search Tree Iterator,LC,https://leetcode.com/problems/binary-search-tree-iterator/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bst-iterator.py
+heap-kth-largest,Heaps,min-heap of size k,dsa,Kth Largest Element in an Array,LC,https://leetcode.com/problems/kth-largest-element-in-an-array/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/heap-kth-largest.py
+heap-top-k-frequent,Heaps,bucket / count,dsa,Top K Frequent Elements,LC,https://leetcode.com/problems/top-k-frequent-elements/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/heap-top-k-frequent.py
+heap-merge-k-lists,Heaps,k-way merge,dsa,Merge K Sorted Lists,LC,https://leetcode.com/problems/merge-k-sorted-lists/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/heap-merge-k-lists.py
+heap-median-stream,Heaps,two heaps,dsa,Find Median from Data Stream,LC,https://leetcode.com/problems/find-median-from-data-stream/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/heap-median-stream.py
+greedy-assign-cookies,Greedy,sort + two pointers,dsa,Assign Cookies,LC,https://leetcode.com/problems/assign-cookies/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/greedy-assign-cookies.py
+greedy-jump-game-ii,Greedy,BFS levels,dsa,Jump Game II,LC,https://leetcode.com/problems/jump-game-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/greedy-jump-game-ii.py
+greedy-non-overlap,Greedy,interval scheduling,dsa,Non-overlapping Intervals,LC,https://leetcode.com/problems/non-overlapping-intervals/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/greedy-non-overlap.py
+greedy-lemonade,Greedy,change counting,dsa,Lemonade Change,LC,https://leetcode.com/problems/lemonade-change/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/greedy-lemonade.py
+graph-islands,Graphs,BFS/DFS grid,dsa,Number of Islands,LC,https://leetcode.com/problems/number-of-islands/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-islands.py
+graph-rotten-oranges,Graphs,multi-source BFS,dsa,Rotting Oranges,LC,https://leetcode.com/problems/rotting-oranges/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-rotten-oranges.py
+graph-course-schedule-ii,Graphs,topological sort,dsa,Course Schedule II,LC,https://leetcode.com/problems/course-schedule-ii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-course-schedule-ii.py
+graph-bipartite,Graphs,BFS coloring,dsa,Is Graph Bipartite?,LC,https://leetcode.com/problems/is-graph-bipartite/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-bipartite.py
+graph-provinces,Graphs,union-find,dsa,Number of Provinces,LC,https://leetcode.com/problems/number-of-provinces/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-provinces.py
+graph-network-delay,Graphs,Dijkstra,dsa,Network Delay Time,LC,https://leetcode.com/problems/network-delay-time/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-network-delay.py
+graph-word-ladder,Graphs,BFS on words,dsa,Word Ladder,LC,https://leetcode.com/problems/word-ladder/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-word-ladder.py
+graph-connect-network,Graphs,union-find,dsa,Number of Operations to Make Network Connected,LC,https://leetcode.com/problems/number-of-operations-to-make-network-connected/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-connect-network.py
+graph-flood-fill,Graphs,DFS flood,dsa,Flood Fill,LC,https://leetcode.com/problems/flood-fill/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-flood-fill.py
+graph-bridges,Graphs,Tarjan bridges,dsa,Critical Connections in a Network,LC,https://leetcode.com/problems/critical-connections-in-a-network/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-bridges.py
+cses-1621,CP,sorting,cp,Distinct Numbers,CSES,https://cses.fi/problemset/task/1621,Easy,done,3,2026-11-19,2026-11-19,2026-11-26,15,~/learn/goals/dsa-cp/cp/sorting/cses-1621.py
+cses-1090,CP,greedy + two pointers,cp,Ferris Wheel,CSES,https://cses.fi/problemset/task/1090,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1090.py
+cses-1084,CP,two pointers,cp,Apartments,CSES,https://cses.fi/problemset/task/1084,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1084.py
+cses-1640,CP,hash map,cp,Sum of Two Values,CSES,https://cses.fi/problemset/task/1640,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1640.py
+cses-1620,CP,BS on answer,cp,Factory Machines,CSES,https://cses.fi/problemset/task/1620,Medium,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1620.py
+cses-1074,CP,sorting + median,cp,Stick Lengths,CSES,https://cses.fi/problemset/task/1074,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1074.py
+cses-1643,CP,Kadane,cp,Maximum Subarray Sum,CSES,https://cses.fi/problemset/task/1643,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1643.py
+cses-1085,CP,BS on answer,cp,Array Division,CSES,https://cses.fi/problemset/task/1085,Medium,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1085.py
+cses-1645,CP,monotonic stack,cp,Nearest Smaller Values,CSES,https://cses.fi/problemset/task/1645,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1645.py
+cses-1660,CP,prefix sums,cp,Subarray Sums I,CSES,https://cses.fi/problemset/task/1660,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1660.py
+cses-1661,CP,prefix sums + hash,cp,Subarray Sums II,CSES,https://cses.fi/problemset/task/1661,Medium,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1661.py
+cses-1629,CP,sorting + two pointers,cp,Movie Festival,CSES,https://cses.fi/problemset/task/1629,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1629.py

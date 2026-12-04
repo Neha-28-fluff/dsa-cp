@@ -1,0 +1,233 @@
+# Goal — 15 DSA topics in 4 months (Dec 2026 → Mar 2027)
+
+**Revised 2026-12-04 (v3).** Hard deadline **31 Mar 2027**. 1 h/day, Friday off.
+CP optional. Start **Fri 2026-12-04** (kickoff day); **Sun 2026-12-06 off**.
+Source: [Striver A2Z](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet),
+topics 2–15 only.
+
+Status: `[ ] todo`  `[~] in progress`  `[x] mastered`
+
+## What is in scope
+
+| # | Topic | Mode | Problems |
+|---|---|---|---|
+| 1 | Arrays | revise | 9 (2 already solved) |
+| 2 | Hashing | revise | 3 |
+| 3 | Sorting | revise | 1 session (merge + quick, no LC) |
+| 4 | Binary Search | revise | 7 |
+| 5 | Stacks & Queues | **new** | 8 (2 already solved) |
+| 6 | Strings (basic/medium) | revise | 4 |
+| 7 | Recursion | revise | 4 |
+| 8 | Linked List | revise | 6 |
+| 9 | Bit Manipulation | revise | 4 |
+| 10 | Sliding Window / 2 Pointers | revise | 6 (5 window + 1 two-pointer) |
+| 11 | Binary Trees | **new** | 7 |
+| 12 | BST | **new** | 4 |
+| 13 | Heaps | **new** | 4 |
+| 14 | Graphs | **new** | 10 |
+| 15 | Greedy | **new** | 4 |
+
+**81 rows in `tracker.csv`** = 77 unsolved + 4 revision-only. Plus **3 mocks**.
+Row order = serving order.
+
+**Out of scope until April:** DP, Tries, Strings (advanced), Maths/sieve,
+segment trees/Fenwick, Mo's, CHT, DP optimisations. No exceptions.
+
+## The capacity arithmetic
+
+```
+Dec 4 → Mar 31              118 days
+− 17 Fridays (Dec 4 is on)  101 study days
+− 17 Saturdays (revision)     84 fresh slots
+−  3 Saturdays (mocks)       ↓
+                            77 problems + 7 days of float
+```
+
+So **77 fresh problems + 3 mocks in 84 slots = 7 float days (≈7%)**. Thin, but
+**weekend surplus is the release valve**: every extra hour on Sat/Sun is +1
+slot, 1:1. A 3 h weekend day ≈ +2 problems ≈ half a week of buffer. That is why
+the weekdays can stay at a hard 60 min without the plan becoming brittle.
+
+## Daily rhythm: revision is batched, not interleaved
+
+Revision and new problems are **separated at the day level**. That was the v3
+decision: 10-min daily revision was too short to actually re-solve a medium, and
+it fragmented every session.
+
+| Day | Slot | Time |
+|---|---|---|
+| **Mon–Thu** | 1 fresh problem | 55 min |
+| **Fri** | off | — |
+| **Sat** | **revision-only**: 2 re-solves | 2 × 25 min + stretch |
+| **Sun** | 1 fresh problem (or swap for 1 CSES) | 55 min + stretch |
+
+### Weekend surplus rule
+
+Extra hours on Saturday/Sunday are **optional and additive**. The planner always
+shows a `## 3. Stretch` section on Sat/Sun (and on request with
+`plan.py today --stretch`): the next 2 fresh problems + the next 2 due
+re-solves. Rules:
+
+1. **Revision first.** On Saturday, the 2 re-solves are not optional; surplus
+   goes to fresh problems only after those are logged.
+2. **Log everything normally** — `plan.py log <id> <conf> <min>` after each
+   problem. The queue just moves on; no special accounting.
+3. **Surplus buys float, not scope.** It pulls the queue forward (so an ugly
+   week costs nothing) and moves the finish date earlier. It does *not* unlock
+   DP/Tries/advanced-strings — those start in April regardless.
+4. **Stop at 3 problems/day.** The 4th problem in a day is where the quality
+   drops and the confidence numbers start lying. 2–3 h is the useful maximum.
+5. If you finish the 77 early, the "extra" is **revision depth** (3–4 Saturday
+   re-solves) and mocks — not new topics.
+
+Trade accepted: **2 targeted re-solves/week (~34 total) instead of ~100 rushed
+ones**. Triage rule: Saturdays serve **c ≤ 3 first**, then the oldest c = 4/5.
+Skip anything c = 5 unless it is a canonical. This is a bet that c ≥ 4 is
+genuinely solid — verify it at the Jan 3 and Mar 7 checkpoints.
+
+### The 55-minute fresh block
+
+| Minutes | What |
+|---|---|
+| 0–5 | Write the approach in comments (pattern, complexity, edge cases) |
+| 5–30 | Attempt cold. No editorial, no notes, no AI |
+| 30–50 | If stuck: one hint, then the idea. Re-implement from the idea — do not paste |
+| 50–55 | `MY INSIGHT` + `REMEMBER` in the file |
+
+Kickoff day of a new topic: **15 min pattern study + 1 easy problem** inside the
+same 55 min. If unsolved at 30 min, read the editorial and log **c=2**; the next
+day's fresh slot is the same problem re-implemented cold. That is how c=2
+becomes c=4.
+
+## Blocks and dates
+
+Order is dependency-driven, not A2Z-order: arrays/BS/hashing first (they are
+prerequisites for two pointers, sliding window, monotonic stack), structures
+next, graphs last.
+
+| Block | Dates | Topics | Problems | Days | Fresh slots | Float |
+|---|---|---|---|---|---|---|
+| **A — Revision sweep** | Dec 4 → Jan 3 | Arrays, Hashing, Sorting, BS | 18 | 26 | 21 | +3 |
+| **B — Structures** | Jan 4 → Feb 14 | Stacks, Strings, Recursion, LL, Bit, SW | 30 | 36 | 30 | 0 |
+| **C — Trees & heaps** | Feb 15 → Mar 7 | Trees, BST, Heaps | 15 | 18 | 15 | 0 |
+| **D — Graphs + greedy** | Mar 8 → Mar 31 | Graphs, Greedy | 14 | 21 | 18 | +4 |
+
+Float is front-loaded (block A) and back-loaded (block D). A's spare days are
+diagnostic; D's are the graph-overrun insurance.
+
+### Milestones
+
+| Date | Checkpoint | Pass condition |
+|---|---|---|
+| **Sun 2027-01-03** | M1 — revision sweep | 4 revision topics scored; `patterns.md` updated; each topic `solid` or given 1 extra canonical |
+| **Sun 2027-01-31** | M2 — structures | Stacks ≥ 5/6, LL ≥ 4/5, SW ≥ 4/5 fresh at c ≥ 3 |
+| **Sun 2027-03-07** | M3 — trees | Trees ≥ 5/7, BST ≥ 3/4, Heaps ≥ 3/4 at c ≥ 3 |
+| **Wed 2027-03-24** | M4 — graphs | ≥ 8/10 graphs at c ≥ 3; 2 mocks done |
+| **Wed 2027-03-31** | Final | all 15 topics `learning`+; 3 mocks; weak-pattern list for April |
+
+A missed milestone is information: use the block's float, never extend the day.
+
+## Definition of done per topic
+
+`solid` = **two different problems** of that topic solved cold, ≤ 35 min, correct
+complexity, no hints. Otherwise `learning`, and it stays in revision. Cold =
+unseen problem, no notes, no editorial. Re-solving a known problem proves memory,
+not ownership.
+
+## Curation rules
+
+- One canonical per pattern, max one variant. Extras → `reserve.md`.
+- Used ~16% of A2Z (81/495 rows) on purpose. The sheet is a menu; `patterns.md`
+  is the metric.
+- Already cut for the 1 h/day cap: 4 of 7 sorting rows, most of the 49
+  linked-list rows, `tree-right-view` (level-order duplicate), `heap-k-closest`
+  (top-k duplicate).
+
+## Revision engine
+
+- On solve: `next = today + base[confidence]`; base = 1→1d, 2→3d, 3→7d,
+  4→14d, 5→30d. Shaky (c ≤ 2) → 2 days.
+- Sprint mode: revision only on **Saturday**, max **2** items, shaky first,
+  then oldest. No due-list, no overdue count, no debt.
+- A re-solve that needs notes is **not** a revision: log c=2, it comes back.
+
+## Mocks (replacing the Saturday revision slot)
+
+| # | Date | Content |
+|---|---|---|
+| 1 | Sat 2027-03-13 | 1 tree/heap medium, think aloud, 35 min, then self-grade |
+| 2 | Sat 2027-03-20 | 1 graph medium, approach written before any code |
+| 3 | Sat 2027-03-27 | random medium from all 15 topics, cold, 45 min |
+
+Self-grade: brute force stated? pattern + complexity named before coding? edge
+case tested out loud? Well-communicated and buggy ≈ c=3; silent and correct ≈ c=2.
+Interviews score the talking.
+
+## CP (optional, slow)
+
+- Swap a **Sunday's fresh problem** for one CSES row. No extra time, no contests
+  until April (a 90-min virtual breaks the 1 h cap and costs a day).
+- Python is fine; switch to C++ only if a correct algorithm TLEs twice.
+
+## Drop order on a bad day
+
+**Saturday revision → fresh problem → day off.** Never stack missed work onto
+tomorrow. Float covers lost days, not a 2-hour Tuesday.
+
+## Honest risk register
+
+| Risk | Mitigation |
+|---|---|
+| Trees or graphs overrun (most likely) | D's +4 float; then drop Greedy's 4th and trim graphs to 8 |
+| Adherence < 70% for 2 weeks | cut to 65 problems: drop Sorting, Bit's 4th, Greedy's 3rd–4th, 2 Trees |
+| "Just one DP problem" creep | out of scope; park it in an `apr-plan.md` |
+| Revision feels too sparse | at M1/M3, add a 3rd Saturday item (the 60 min has ~10 min spare) |
+| 60 min becomes 100 on a weekday | timer; the weekday cap is non-negotiable |
+| Weekend surplus becomes the new baseline | surplus is optional, never expected; the plan is sized to 1 h/day |
+
+## What changed on 2026-12-04 (v3)
+
+- Started **today, Fri 12-04**; **Sun 12-06 marked off** (`plan.py off`).
+- Revision moved from a daily 10-min slot to a **Saturday-only 2-item block**
+  (B+ option). Weekdays are pure fresh.
+- `plan.py sprint` now reads `start` / `end` / `off` dates; Saturdays render as
+  revision-only; revision is triaged shaky-first.
+- Tracker re-curated to **81 rows / 77 unsolved** (cut `tree-right-view`,
+  `heap-k-closest`).
+- Mocks fixed to the last three Saturdays so they consume revision slots, not
+  fresh ones.
+- **Weekend surplus**: Sat/Sun accept extra hours; `today` shows an optional
+  stretch list, and `status` reports pace (`solved / slots → ahead|behind`) so
+  surplus translates into visible float.
+
+## Files
+
+```
+goals/dsa-cp/
+├── dsa/<id>.py        # problem files (LeetCode / A2Z)
+├── cp/<id>.py         # CSES / Codeforces
+├── curriculum.md      # this plan
+├── patterns.md        # pattern → status (the real dashboard)
+├── tracker.csv        # source of truth; row order = queue order
+├── today.md           # generated daily plan
+├── reserve.md         # extras, pulled only when a pattern is shaky
+├── .sprint-mode       # start / end / off dates
+├── tools/plan.py      # today / log / status / due / sprint / off / skip
+├── notes/<slug>.md
+├── progress/
+├── archive/           # legacy workbooks (untracked)
+└── review.md          # concept quizzes + contest mistakes only
+```
+
+Per-problem header (write before coding; the tutor appends `REMEMBER` after):
+
+```python
+# Problem: <name> | Source: <A2Z/LC/CSES> | Pattern: <name>
+# Solved: YYYY-MM-DD | Confidence: <1-5> | Time: <min>
+#
+# MY INSIGHT (my words, 1-2 lines):
+# Complexity: O(...) time, O(...) space
+#
+# REMEMBER (added after review):
+# - edge case ...
+```

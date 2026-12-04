@@ -1,0 +1,5 @@
+# legacy workbooks (read-only history, binaries)
+archive/
+
+__pycache__/
+*.pyc
