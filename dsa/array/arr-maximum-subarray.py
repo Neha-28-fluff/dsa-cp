@@ -1,5 +1,5 @@
 # Problem: Maximum Subarray | Source: LC | Pattern: Kadane
-# Solved: 2026-11-19 | Confidence: 3 | Time: 2 min
+# Solved: 2026-12-13 | Confidence: 3 | Time: 1.5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # Take a sum variable and keep adding the current element to it.
@@ -8,6 +8,9 @@
 #
 # Complexity: O(N) time, O(1) space
 #
+# My points to review:
+#  - forgot the kadane's approach
+# 
 # REMEMBER (added after review):
 # this called kadane's algo
 # nums = [-3, -1, -2] → returns -1, not 0
@@ -18,12 +21,13 @@
 # - Reset comes BEFORE the add (`if ans < 0: ans = 0` then `ans += i`).
 # - Kadane in one line: a prefix ending here is worth keeping only if positive.
 
-def maxSubArray(nums):
-    max_s = float('-inf')
-    ans = 0
-    for i in nums:
-        if ans < 0:
-            ans = 0
-        ans += i
-        max_s = max(max_s, ans)
-    return max_s
+class Solution:
+    def maxSubArray(self, nums) -> int:
+        max_s = float("-inf")
+        cur = 0
+        for i in nums:
+            if cur < 0:
+                cur = 0
+            cur += i
+            max_s = max(max_s, cur)
+        return max_s

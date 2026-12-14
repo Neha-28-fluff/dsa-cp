@@ -1,12 +1,17 @@
 # Problem: Min Stack | Source: LC | Pattern: design
-# Solved: 2026-11-19 | Confidence: 1 | Time: 15 min
-#
+# Solved: 2026-12-13 | Confidence: 4 | Time: 3 min
+
 # MY INSIGHT (my words, 1-2 lines):
 # use 2 stacks, one normal stack, one for minimums.
 # for minimum stack, push the value if it is less than or equal to top or min stack is empty. pop if top is equal to pop of normal MinStack
-#
+
 # Complexity: O(1) time, O(n) space
-#
+
+# my points to review:
+# - forgot about fact that 2 stacks to be used, one for normal stack and one for minimums.
+# - forgot that for pushing,use append cuz we are simulating using list as stack.
+# - again forgot to use append for push
+
 # REMEMBER (added after review):
 # - Invariant: `min_stk` is the running min at each **record low**, not a mirror
 #   of `stk`. Push when `val <= min_stk[-1]` (i.e. `>=` from the top's view).
@@ -16,7 +21,9 @@
 # - `pop` must compare the *popped* value against `min_stk[-1]`, not the new top.
 # - One variable (`self.min`) fails because min is not invertible: after pop you
 #   cannot restore the previous min. That is why history is stored.
-# - Same complexity, O(1) space: one stack of `(value, min_so_far)` pairs.
+# - Space: the pair version still stores n entries — one stack of
+#   `(value, min_so_far)` pairs is O(n) entries in a single list, not O(1).
+
 class MinStack:
 
     def __init__(self):

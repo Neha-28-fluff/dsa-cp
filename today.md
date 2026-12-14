@@ -1,15 +1,15 @@
-# Today — Fri 2026-12-04
+# Today — Mon 2026-12-14
 
 **Sprint mode** (until 2027-03-31) — 60 min hard stop. 1 fresh Mon–Thu/Sun · revision-only Sat · Fri off.
 
 Focus: Arrays
-Topic progress: **Arrays 1/9** · queue 77 fresh left
+Topic progress: **Arrays 4/9** · queue 74 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Two Sum** — LC · Easy · Arrays / hash lookup
-   - https://leetcode.com/problems/two-sum/
-   - file: `~/learn/goals/dsa-cp/dsa/arr-two-sum.py` · log: `python3 tools/plan.py log arr-two-sum <1-5> <minutes>`
+1. [ ] **Majority Element II** — LC · Medium · Arrays / Boyer-Moore
+   - https://leetcode.com/problems/majority-element-ii/
+   - file: `~/learn/goals/dsa-cp/dsa/arr-majority-ii.py` · log: `python3 tools/plan.py log arr-majority-ii <1-5> <minutes>`
 
 _CP is optional — swap a Sunday's fresh problem for one CSES row._
 

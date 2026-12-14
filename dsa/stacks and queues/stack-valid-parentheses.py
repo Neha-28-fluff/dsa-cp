@@ -1,5 +1,5 @@
 # Problem: Valid Parentheses | Source: LC | Pattern: stack matching
-# Solved: 2026-11-19 | Confidence: 3 | Time: 12 min
+# Solved: 2026-12-13 | Confidence: 3 | Time: 4 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # use stack - store opening brackets and pop when closing brackets are found. if stack empty when encountered closing brackets (cuz no corresponding opening bracket) or stack not empty at end, then return false
@@ -8,6 +8,9 @@
 #
 # Complexity: O(n) time, O(n) space
 #
+# My points to review:
+# - use list for checking membership of opening and closing brackets, instead of using a dict for both opening and closing brackets. (dict used only for mapping opening to closing brackets) -> i remembered this but still for review
+# 
 # REMEMBER (added after review):
 # in on a str is substring search, not membership
 #    ""    in "([{"   # True  ← empty string is a substring of everything

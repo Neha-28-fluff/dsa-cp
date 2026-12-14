@@ -1,11 +1,14 @@
 # Problem: Two Sum | Source: LC 1 | Pattern: hash lookup (one-pass map)
-# Solved: 2026-12-04 | Confidence: 4 | Time: 5min
+# Solved: 2026-12-13 | Confidence: 4 | Time: 2min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # The key insight is to use a hash map to store the values we've seen so far and their indices. When we encounter a new value, we check if its complement (k - value) is already in the hash map. If it is, we've found our pair.
 #
 # Complexity: O(N) time, O(N) space
 #
+# My points to review:
+# 
+# 
 # REMEMBER (added after review):
 # - **Order matters**: check `t in h` BEFORE `h[val] = i`. Insert-first returns the
 #   same element twice (`[3]` with target 6 → `[0,0]`).

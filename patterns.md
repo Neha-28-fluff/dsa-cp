@@ -9,14 +9,14 @@ Status: `untouched` · `learning` · `shaky` · `solid`
 
 | Topic | Pattern | Status | Canonical | Notes |
 |---|---|---|---|---|
-| Arrays | hash lookup | learning | Two Sum | |
-| Arrays | prefix-suffix products | **shaky** | Product of Array Except Self | c=2 2026-11-18 (idea peeked) |
-| Arrays | Kadane | learning | Maximum Subarray | c=3 2026-11-19; could not trace `-inf` vs `0` |
-| Arrays | Boyer-Moore | untouched | Majority Element II | |
+| Arrays | hash lookup | learning | Two Sum | c=4 revision 2026-12-13; needs a fresh variant |
+| Arrays | prefix-suffix products | learning | Product of Array Except Self | c=2 2026-11-18 (idea peeked) → c=4 revision 2026-12-13; same problem, fresh variant still needed |
+| Arrays | Kadane | learning | Maximum Subarray | c=3 2026-11-19; c=3 revision 2026-12-13; could not trace `-inf` vs `0` |
+| Arrays | Boyer-Moore | **shaky** | Majority Element II | c=2 2026-12-14 (needed the optimal idea; 2 candidates + verify). Re-solve cold Sat 2026-12-19 |
 | Arrays | index math | untouched | Next Permutation | |
 | Arrays | matrix in-place | untouched | Set Matrix Zeroes / Spiral Matrix | |
 | Arrays | prefix product | untouched | Maximum Product Subarray | |
-| Hashing | hash set | untouched | Longest Consecutive Sequence | |
+| Hashing | hash set | learning | Longest Consecutive Sequence | c=2 → c=3 revision 2026-12-13; needs a fresh variant |
 | Hashing | keyed grouping | untouched | Group Anagrams | |
 | Hashing | prefix + count map | untouched | Subarray Sum Equals K | |
 | Sorting | divide & conquer | learning | Merge Sort + Quick Sort | 1621 c=3 (sort+count) |
@@ -24,8 +24,8 @@ Status: `untouched` · `learning` · `shaky` · `solid`
 | Binary Search | rotated array | untouched | Search in Rotated Sorted Array | |
 | Binary Search | BS on answer | untouched | Koko / Ship Packages | |
 | Binary Search | partition invariant | untouched | Median of Two Sorted Arrays | hard, last in block |
-| Stacks | matching | learning | Valid Parentheses | c=1 → c=3; needs a **fresh** variant |
-| Stacks | design (aux stack) | **shaky** | Min Stack | c=2 2026-11-19; `>=` desync trap known |
+| Stacks | matching | learning | Valid Parentheses | c=1 → c=3; c=3 revision 2026-12-13; needs a **fresh** variant |
+| Stacks | design (aux stack) | learning | Min Stack | c=2 2026-11-19 → c=4 revision 2026-12-13; same problem, `>=` desync trap known; fresh variant still needed |
 | Stacks | monotonic stack | learning | NGE I / Daily Temps / Largest Rectangle | |
 | Stacks | monotonic deque | untouched | Sliding Window Maximum | |
 | Stacks | simulation | untouched | Asteroid Collision | |
