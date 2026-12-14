@@ -1,15 +1,15 @@
 # Today — Mon 2026-12-14
 
-**Sprint mode** (until 2027-03-31) — 60 min hard stop. 1 fresh Mon–Thu/Sun · revision-only Sat · Fri off.
+**Sprint mode** (until 2027-03-31) — 60 min hard stop. 1 fresh Mon–Fri/Sun · revision-only Sat.
 
 Focus: Arrays
-Topic progress: **Arrays 4/9** · queue 74 fresh left
+Topic progress: **Arrays 4/9** · queue 73 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Majority Element II** — LC · Medium · Arrays / Boyer-Moore
-   - https://leetcode.com/problems/majority-element-ii/
-   - file: `~/learn/goals/dsa-cp/dsa/arr-majority-ii.py` · log: `python3 tools/plan.py log arr-majority-ii <1-5> <minutes>`
+1. [ ] **Next Permutation** — LC · Medium · Arrays / index math
+   - https://leetcode.com/problems/next-permutation/
+   - file: `~/learn/goals/dsa-cp/dsa/arr-next-permutation.py` · log: `python3 tools/plan.py log arr-next-permutation <1-5> <minutes>`
 
 _CP is optional — swap a Sunday's fresh problem for one CSES row._
 

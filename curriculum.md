@@ -1,6 +1,7 @@
 # Goal — 15 DSA topics in 4 months (Dec 2026 → Mar 2027)
 
-**Revised 2026-12-04 (v3).** Hard deadline **31 Mar 2027**. 1 h/day, Friday off.
+**Revised 2026-12-04 (v3); updated 2026-12-14.** Hard deadline **31 Mar 2027**.
+1 h/day, Saturday revision. **Friday is now a fresh day** (was off).
 CP optional. Start **Fri 2026-12-04** (kickoff day); **Sun 2026-12-06 off**.
 Source: [Striver A2Z](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet),
 topics 2–15 only.
@@ -37,16 +38,15 @@ segment trees/Fenwick, Mo's, CHT, DP optimisations. No exceptions.
 
 ```
 Dec 4 → Mar 31              118 days
-− 17 Fridays (Dec 4 is on)  101 study days
-− 17 Saturdays (revision)     84 fresh slots
-−  3 Saturdays (mocks)       ↓
-                            77 problems + 7 days of float
+− 17 Saturdays (revision)   101 fresh slots
+                            77 problems + 24 float days
 ```
 
-So **77 fresh problems + 3 mocks in 84 slots = 7 float days (≈7%)**. Thin, but
-**weekend surplus is the release valve**: every extra hour on Sat/Sun is +1
-slot, 1:1. A 3 h weekend day ≈ +2 problems ≈ half a week of buffer. That is why
-the weekdays can stay at a hard 60 min without the plan becoming brittle.
+3 of the 17 Saturdays are mocks — they replace revision, not fresh slots.
+So **77 fresh problems in 101 slots = 24 float days (≈24%)**. The 2026-12-14
+change (Friday now fresh) created most of that room. **Weekend surplus is still
+the release valve**: every extra hour on Sat/Sun is +1 slot, 1:1. A 3 h weekend
+day ≈ +2 problems. The weekday cap is still a hard 60 min.
 
 ## Daily rhythm: revision is batched, not interleaved
 
@@ -56,8 +56,7 @@ it fragmented every session.
 
 | Day | Slot | Time |
 |---|---|---|
-| **Mon–Thu** | 1 fresh problem | 55 min |
-| **Fri** | off | — |
+| **Mon–Fri** | 1 fresh problem | 55 min |
 | **Sat** | **revision-only**: 2 re-solves | 2 × 25 min + stretch |
 | **Sun** | 1 fresh problem (or swap for 1 CSES) | 55 min + stretch |
 

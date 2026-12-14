@@ -1,7 +1,7 @@
 # CP — Session Log Index
 
-Plan **2026-12-04 (v3)**: 15 topics, 4 months. Mon–Thu/Sun = 1 fresh (55 min);
-Sat = revision-only (2 re-solves); Fri off. See [../curriculum.md](../curriculum.md). (2026-11-18 reset kept in
+Plan **2026-12-04 (v3)**; updated **2026-12-14**: 15 topics, 4 months.
+Mon–Fri/Sun = 1 fresh (55 min); Sat = revision-only (2 re-solves). See [../curriculum.md](../curriculum.md). (2026-11-18 reset kept in
 [plan-reset.md](plan-reset.md) as history.)
 
 | Topic | Status | File |

@@ -27,7 +27,7 @@ python3 tools/plan.py status                 # counts + pace
 python3 tools/plan.py today --stretch        # optional extra queue
 ```
 
-Mon–Thu/Sun: 1 fresh problem (55 min). Sat: 2 revision re-solves. Fri: off.
+Mon–Fri/Sun: 1 fresh problem (55 min). Sat: 2 revision re-solves.
 
 ## File header (write before coding, not after)
 

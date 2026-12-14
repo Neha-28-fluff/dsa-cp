@@ -80,7 +80,7 @@ def sprint_cfg():
 
 
 def sprint_mode(day):
-    """True inside the sprint window (1 fresh Mon-Thu/Sun, revision-only Sat)."""
+    """True inside the sprint window (1 fresh Mon-Fri/Sun, revision-only Sat)."""
     cfg = sprint_cfg()
     start = cfg["start"] or cfg["end"]
     return bool(start and cfg["end"]) and start <= day <= cfg["end"]
@@ -127,8 +127,7 @@ def cmd_today(stretch=False):
         fresh_n, cp_n, rev_cap = DAY_PLAN_EXAM
     elif sprint:
         cfg = sprint_cfg()
-        kickoff = cfg["start"] == day
-        sprint_rest = day in cfg["off"] or (day.weekday() == 4 and not kickoff)
+        sprint_rest = day in cfg["off"]
         if sprint_rest:
             fresh_n, cp_n, rev_cap = 0, 0, 0
         elif day.weekday() == 5:          # Saturday: revision only
@@ -147,7 +146,7 @@ def cmd_today(stretch=False):
     elif sprint:
         cfg = sprint_cfg()
         lines += [f"**Sprint mode** (until {cfg['end']}) — 60 min hard stop. "
-                  "1 fresh Mon–Thu/Sun · revision-only Sat · Fri off.", ""]
+                  "1 fresh Mon–Fri/Sun · revision-only Sat.", ""]
 
     if (day.weekday() == 4 and not exam and not sprint) or sprint_rest:
         why = "Friday" if day.weekday() == 4 else "Off-list day"
@@ -338,7 +337,7 @@ def planned_slots(day):
         return 0
     n, d = 0, start
     while d <= day:
-        if d not in cfg["off"] and d.weekday() != 5 and not (d.weekday() == 4 and d != start):
+        if d not in cfg["off"] and d.weekday() != 5:
             n += 1
         d += timedelta(days=1)
     return n
@@ -350,7 +349,7 @@ def cmd_status():
     if exam_mode(day):
         print(f"exam mode until {EXAM_FILE.read_text().strip()} — 1 fresh + 1 revision/day")
     elif sprint_mode(day):
-        print(f"sprint until {sprint_cfg()['end']} — 1 fresh Mon–Thu/Sun, revision-only Sat, 60 min")
+        print(f"sprint until {sprint_cfg()['end']} — 1 fresh Mon–Fri/Sun, revision-only Sat, 60 min")
         start = sprint_cfg()["start"]
         planned = planned_slots(day)
         done_new = sum(1 for r in rows if r["track"] == "dsa" and r["solved_on"]
@@ -413,7 +412,7 @@ def cmd_sprint(args):
     off = " ".join(sorted(d.isoformat() for d in cfg["off"]))
     body = f"start {start}\nend {end}\n" + "".join(f"off {d}\n" for d in sorted(cfg["off"]))
     SPRINT_FILE.write_text(body)
-    print(f"sprint {start} → {end} — 1 fresh Mon–Thu/Sun, revision-only Sat, 60 min")
+    print(f"sprint {start} → {end} — 1 fresh Mon–Fri/Sun, revision-only Sat, 60 min")
 
 
 def cmd_off(args):
