@@ -1,27 +1,34 @@
-# Today — Mon 2026-12-14
+# Today — Wed 2026-12-16
 
-**Sprint mode** (until 2027-03-31) — 60 min hard stop. 1 fresh Mon–Fri/Sun · revision-only Sat.
+**Sprint mode** (until 2027-03-31) — 1 fresh daily + confidence-scheduled revisions. Stretch on request.
 
-Focus: Arrays
-Topic progress: **Arrays 4/9** · queue 73 fresh left
+Focus: Stacks & Queues
+Topic progress: **Stacks & Queues 2/8** · queue 59 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Next Permutation** — LC · Medium · Arrays / index math
-   - https://leetcode.com/problems/next-permutation/
-   - file: `~/learn/goals/dsa-cp/dsa/arr-next-permutation.py` · log: `python3 tools/plan.py log arr-next-permutation <1-5> <minutes>`
+1. [ ] **Next Greater Element I** — LC · Easy · Stacks & Queues / monotonic stack
+   - https://leetcode.com/problems/next-greater-element-i/
+   - file: `~/learn/goals/dsa-cp/dsa/stack-next-greater-element-i.py` · log: `python3 tools/plan.py log stack-next-greater-element-i <1-5> <minutes>`
 
-_CP is optional — swap a Sunday's fresh problem for one CSES row._
+_CP is optional — ask for a CSES swap on a stretch day._
 
-## 2. Revision (2 re-solves, 25 min each, from scratch)
+## 2. Revision — confidence-due (re-solve from scratch)
 
-_Revision runs Saturday — today is fresh-only._
+- [ ] **Group Anagrams** — c=1 · due 2026-12-16 (shaky)
+  - https://leetcode.com/problems/group-anagrams/ · log: `python3 tools/plan.py log hash-group-anagrams <1-5> <minutes>`
+- [ ] **Next Permutation** — c=1 · due 2026-12-16 (shaky)
+  - https://leetcode.com/problems/next-permutation/ · log: `python3 tools/plan.py log arr-next-permutation <1-5> <minutes>`
+- [ ] **Majority Element II** — c=2 · due 2026-12-16 (shaky)
+  - https://leetcode.com/problems/majority-element-ii/ · log: `python3 tools/plan.py log arr-majority-ii <1-5> <minutes>`
+- [ ] **Distinct Numbers** — c=3 · due 2026-11-26
+  - https://cses.fi/problemset/task/1621 · log: `python3 tools/plan.py log cses-1621 <1-5> <minutes>`
 
 ---
 **Rules**
-- Hard stop 60 min. Unfinished work moves to tomorrow's slot — never on top.
+- Base daily: 1 fresh + all confidence-due revisions. No clock — finish the list.
+- Stretch is opt-in: ask for extra fresh or revision questions.
 - A re-solve that needs notes is not a revision: log it c=2 and it comes back.
-- Log confidence immediately after submitting: 5 cold/optimal, 4 one bug, 3 hint,
+- Log confidence immediately: 5 cold/optimal, 4 one bug, 3 hint,
   2 needed the idea, 1 could not solve.
-- Drop order on a bad day: revision → fresh → day off. Never store debt.
-- Saturday revision: 2 items, 25 min each, re-solve from scratch.
+- Drop order on a bad day: revisions → fresh → day off. Never store debt.

@@ -1,6 +1,7 @@
 # dsa-cp — DSA + CP sprint
 
-Goal 1 workspace: **15 topics in 4 months** (Dec 2026 → Mar 2027), 1 h/day.
+Goal 1 workspace: **15 topics in 4 months** (Dec 2026 → Mar 2027).
+Base daily: 1 fresh + all confidence-due revisions; stretch is opt-in.
 Plan and code version together here.
 
 ```
@@ -24,10 +25,12 @@ archive/        # old workbooks (untracked)
 python3 tools/plan.py today                  # write + print today.md
 python3 tools/plan.py log <id> <1-5> <min>   # after each attempt
 python3 tools/plan.py status                 # counts + pace
-python3 tools/plan.py today --stretch        # optional extra queue
+python3 tools/plan.py today --fresh 2        # stretch: extra fresh question(s)
+python3 tools/plan.py today --revision 1     # stretch: next revision item(s)
+python3 tools/plan.py today --stretch        # stretch: 1 extra fresh + 1 revision
 ```
 
-Mon–Fri/Sun: 1 fresh problem (55 min). Sat: 2 revision re-solves.
+Daily: 1 fresh problem + all confidence-due revisions. Stretch is optional and opt-in.
 
 ## File header (write before coding, not after)
 

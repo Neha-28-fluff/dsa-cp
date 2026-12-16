@@ -1,24 +1,8 @@
 id,topic,pattern,track,problem,source,url,difficulty,status,confidence,solved_on,last_revised,next_revision,time_min,file
-arr-two-sum,Arrays,hash lookup,dsa,Two Sum,LC,https://leetcode.com/problems/two-sum/,Easy,done,4,2026-12-04,2026-12-13,2026-12-27,2,~/learn/goals/dsa-cp/dsa/array/arr-two-sum.py
 hash-longest-consecutive,Hashing,hash set,dsa,Longest Consecutive Sequence,LC,https://leetcode.com/problems/longest-consecutive-sequence/,Medium,done,3,2026-12-05,2026-12-13,2026-12-20,10,~/learn/goals/dsa-cp/dsa/hashing/hash-longest-consecutive.py
-arr-best-time-stock,Arrays,running min,dsa,Best Time to Buy and Sell Stock,LC,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Easy,done,4,2026-12-05,2026-12-13,2026-12-27,1.5,~/learn/goals/dsa-cp/dsa/array/arr-best-time-stock.py
-arr-majority-ii,Arrays,Boyer-Moore,dsa,Majority Element II,LC,https://leetcode.com/problems/majority-element-ii/,Medium,shaky,2,2026-12-14,2026-12-14,2026-12-16,15,~/learn/goals/dsa-cp/dsa/array/arr-majority-ii.py
-arr-next-permutation,Arrays,index math,dsa,Next Permutation,LC,https://leetcode.com/problems/next-permutation/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-next-permutation.py
-arr-set-matrix-zeroes,Arrays,in-place markers,dsa,Set Matrix Zeroes,LC,https://leetcode.com/problems/set-matrix-zeroes/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-set-matrix-zeroes.py
-arr-spiral-matrix,Arrays,boundary upkeep,dsa,Spiral Matrix,LC,https://leetcode.com/problems/spiral-matrix/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-spiral-matrix.py
-sort-merge-quick,Sorting,divide & conquer,dsa,Merge Sort + Quick Sort (implement),A2Z,https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sort-merge-quick.py
-arr-product-except-self,Arrays,prefix-suffix products,dsa,Product of Array Except Self,LC,https://leetcode.com/problems/product-of-array-except-self/,Medium,done,4,2026-11-18,2026-12-13,2026-12-27,3,~/learn/goals/dsa-cp/dsa/array/arr-product-except-self.py
-arr-maximum-product-subarray,Arrays,prefix product,dsa,Maximum Product Subarray,LC,https://leetcode.com/problems/maximum-product-subarray/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/arr-maximum-product-subarray.py
-hash-group-anagrams,Hashing,key by sorted/count,dsa,Group Anagrams,LC,https://leetcode.com/problems/group-anagrams/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-group-anagrams.py
-hash-subarray-sum-k,Hashing,prefix + count map,dsa,Subarray Sum Equals K,LC,https://leetcode.com/problems/subarray-sum-equals-k/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/hash-subarray-sum-k.py
-arr-maximum-subarray,Arrays,Kadane,dsa,Maximum Subarray,LC,https://leetcode.com/problems/maximum-subarray/,Medium,done,3,2026-11-19,2026-12-13,2026-12-20,1.5,~/learn/goals/dsa-cp/dsa/array/arr-maximum-subarray.py
-bs-lower-upper,Binary Search,bounds,dsa,Lower/Upper Bound + First/Last Occurrence,LC,https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-lower-upper.py
-bs-search-rotated,Binary Search,rotated array,dsa,Search in Rotated Sorted Array,LC,https://leetcode.com/problems/search-in-rotated-sorted-array/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-search-rotated.py
-bs-min-rotated,Binary Search,rotated array,dsa,Find Minimum in Rotated Sorted Array,LC,https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-min-rotated.py
-bs-sqrt,Binary Search,BS on answer,dsa,Sqrt(x),LC,https://leetcode.com/problems/sqrtx/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-sqrt.py
-bs-koko,Binary Search,BS on answer,dsa,Koko Eating Bananas,LC,https://leetcode.com/problems/koko-eating-bananas/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-koko.py
-bs-ship-packages,Binary Search,BS on answer,dsa,Capacity to Ship Packages Within D Days,LC,https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-ship-packages.py
-bs-median-two,Binary Search,partition invariant,dsa,Median of Two Sorted Arrays,LC,https://leetcode.com/problems/median-of-two-sorted-arrays/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/bs-median-two.py
+hash-group-anagrams,Hashing,key by sorted/count,dsa,Group Anagrams,LC,https://leetcode.com/problems/group-anagrams/,Medium,shaky,1,2026-12-15,2026-12-15,2026-12-16,20,~/learn/goals/dsa-cp/dsa/hashing/hash-group-anagrams.py
+hash-subarray-sum-k,Hashing,prefix + count map,dsa,Subarray Sum Equals K,LC,https://leetcode.com/problems/subarray-sum-equals-k/,Medium,shaky,1,2026-12-16,2026-12-16,2026-12-17,10,~/learn/goals/dsa-cp/dsa/hashing/hash-subarray-sum-k.py
+sort-merge-quick,Sorting,divide & conquer,dsa,Merge Sort + Quick Sort (implement),A2Z,https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet,Medium,shaky,1,2026-12-16,2026-12-16,2026-12-17,20,~/learn/goals/dsa-cp/dsa/sort-merge-quick.py
 stack-valid-parentheses,Stacks & Queues,stack matching,dsa,Valid Parentheses,LC,https://leetcode.com/problems/valid-parentheses/,Easy,done,3,2026-11-18,2026-12-13,2026-12-20,4,~/learn/goals/dsa-cp/dsa/stacks and queues/stack-valid-parentheses.py
 stack-min-stack,Stacks & Queues,design (aux stack),dsa,Min Stack,LC,https://leetcode.com/problems/min-stack/,Medium,done,4,2026-11-19,2026-12-13,2026-12-27,3,~/learn/goals/dsa-cp/dsa/stacks and queues/stack-min-stack.py
 stack-next-greater-element-i,Stacks & Queues,monotonic stack,dsa,Next Greater Element I,LC,https://leetcode.com/problems/next-greater-element-i/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/stack-next-greater-element-i.py
@@ -49,8 +33,8 @@ sw-longest-no-repeat,Sliding Window,variable window,dsa,Longest Substring Withou
 sw-char-replacement,Sliding Window,window + count,dsa,Longest Repeating Character Replacement,LC,https://leetcode.com/problems/longest-repeating-character-replacement/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-char-replacement.py
 sw-max-ones-iii,Sliding Window,window + zeros,dsa,Max Consecutive Ones III,LC,https://leetcode.com/problems/max-consecutive-ones-iii/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-max-ones-iii.py
 sw-min-window-substring,Sliding Window,window + need map,dsa,Minimum Window Substring,LC,https://leetcode.com/problems/minimum-window-substring/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-min-window-substring.py
-sw-container-water,Two Pointers,two pointers,dsa,Container With Most Water,LC,https://leetcode.com/problems/container-with-most-water/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-container-water.py
 sw-k-distinct,Sliding Window,at most K,dsa,Subarrays with K Different Integers,LC,https://leetcode.com/problems/subarrays-with-k-different-integers/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-k-distinct.py
+sw-container-water,Two Pointers,two pointers,dsa,Container With Most Water,LC,https://leetcode.com/problems/container-with-most-water/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/sw-container-water.py
 tree-traversals,Binary Trees,iterative traversals,dsa,Binary Tree Pre/In/Postorder (iterative),LC,https://leetcode.com/problems/binary-tree-inorder-traversal/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-traversals.py
 tree-level-order,Binary Trees,BFS levels,dsa,Binary Tree Level Order Traversal,LC,https://leetcode.com/problems/binary-tree-level-order-traversal/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-level-order.py
 tree-diameter,Binary Trees,height return,dsa,Diameter of Binary Tree,LC,https://leetcode.com/problems/diameter-of-binary-tree/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/tree-diameter.py
@@ -80,6 +64,22 @@ graph-word-ladder,Graphs,BFS on words,dsa,Word Ladder,LC,https://leetcode.com/pr
 graph-connect-network,Graphs,union-find,dsa,Number of Operations to Make Network Connected,LC,https://leetcode.com/problems/number-of-operations-to-make-network-connected/,Medium,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-connect-network.py
 graph-flood-fill,Graphs,DFS flood,dsa,Flood Fill,LC,https://leetcode.com/problems/flood-fill/,Easy,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-flood-fill.py
 graph-bridges,Graphs,Tarjan bridges,dsa,Critical Connections in a Network,LC,https://leetcode.com/problems/critical-connections-in-a-network/,Hard,todo,,,,,,~/learn/goals/dsa-cp/dsa/graph-bridges.py
+arr-two-sum,Arrays,hash lookup,dsa,Two Sum,LC,https://leetcode.com/problems/two-sum/,Easy,done,4,2026-12-04,2026-12-13,2026-12-27,2,~/learn/goals/dsa-cp/dsa/array/arr-two-sum.py
+arr-best-time-stock,Arrays,running min,dsa,Best Time to Buy and Sell Stock,LC,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Easy,done,4,2026-12-05,2026-12-13,2026-12-27,1.5,~/learn/goals/dsa-cp/dsa/array/arr-best-time-stock.py
+arr-majority-ii,Arrays,Boyer-Moore,dsa,Majority Element II,LC,https://leetcode.com/problems/majority-element-ii/,Medium,shaky,2,2026-12-14,2026-12-14,2026-12-16,15,~/learn/goals/dsa-cp/dsa/array/arr-majority-ii.py
+arr-next-permutation,Arrays,index math,dsa,Next Permutation,LC,https://leetcode.com/problems/next-permutation/,Medium,shaky,1,2026-12-15,2026-12-15,2026-12-16,40,~/learn/goals/dsa-cp/dsa/array/arr-next-permutation.py
+arr-set-matrix-zeroes,Arrays,in-place markers,dsa,Set Matrix Zeroes,LC,https://leetcode.com/problems/set-matrix-zeroes/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/array/arr-set-matrix-zeroes.py
+arr-spiral-matrix,Arrays,boundary upkeep,dsa,Spiral Matrix,LC,https://leetcode.com/problems/spiral-matrix/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/array/arr-spiral-matrix.py
+arr-product-except-self,Arrays,prefix-suffix products,dsa,Product of Array Except Self,LC,https://leetcode.com/problems/product-of-array-except-self/,Medium,done,4,2026-11-18,2026-12-13,2026-12-27,3,~/learn/goals/dsa-cp/dsa/array/arr-product-except-self.py
+arr-maximum-product-subarray,Arrays,prefix product,dsa,Maximum Product Subarray,LC,https://leetcode.com/problems/maximum-product-subarray/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/array/arr-maximum-product-subarray.py
+arr-maximum-subarray,Arrays,Kadane,dsa,Maximum Subarray,LC,https://leetcode.com/problems/maximum-subarray/,Medium,done,3,2026-11-19,2026-12-13,2026-12-20,1.5,~/learn/goals/dsa-cp/dsa/array/arr-maximum-subarray.py
+bs-lower-upper,Binary Search,bounds,dsa,Lower/Upper Bound + First/Last Occurrence,LC,https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/,Easy,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-lower-upper.py
+bs-search-rotated,Binary Search,rotated array,dsa,Search in Rotated Sorted Array,LC,https://leetcode.com/problems/search-in-rotated-sorted-array/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-search-rotated.py
+bs-min-rotated,Binary Search,rotated array,dsa,Find Minimum in Rotated Sorted Array,LC,https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-min-rotated.py
+bs-sqrt,Binary Search,BS on answer,dsa,Sqrt(x),LC,https://leetcode.com/problems/sqrtx/,Easy,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-sqrt.py
+bs-koko,Binary Search,BS on answer,dsa,Koko Eating Bananas,LC,https://leetcode.com/problems/koko-eating-bananas/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-koko.py
+bs-ship-packages,Binary Search,BS on answer,dsa,Capacity to Ship Packages Within D Days,LC,https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/,Medium,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-ship-packages.py
+bs-median-two,Binary Search,partition invariant,dsa,Median of Two Sorted Arrays,LC,https://leetcode.com/problems/median-of-two-sorted-arrays/,Hard,deferred,,,,,,~/learn/goals/dsa-cp/dsa/binary search/bs-median-two.py
 cses-1621,CP,sorting,cp,Distinct Numbers,CSES,https://cses.fi/problemset/task/1621,Easy,done,3,2026-11-19,2026-11-19,2026-11-26,15,~/learn/goals/dsa-cp/cp/sorting/cses-1621.py
 cses-1090,CP,greedy + two pointers,cp,Ferris Wheel,CSES,https://cses.fi/problemset/task/1090,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1090.py
 cses-1084,CP,two pointers,cp,Apartments,CSES,https://cses.fi/problemset/task/1084,Easy,todo,,,,,,~/learn/goals/dsa-cp/cp/cses-1084.py

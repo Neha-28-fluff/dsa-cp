@@ -1,7 +1,7 @@
 # Goal — 15 DSA topics in 4 months (Dec 2026 → Mar 2027)
 
-**Revised 2026-12-04 (v3); updated 2026-12-14.** Hard deadline **31 Mar 2027**.
-1 h/day, Saturday revision. **Friday is now a fresh day** (was off).
+**Revised 2026-12-04 (v3); updated 2026-12-16.** Hard deadline **31 Mar 2027**.
+Base daily: 1 fresh + all confidence-due revisions. Stretch is opt-in.
 CP optional. Start **Fri 2026-12-04** (kickoff day); **Sun 2026-12-06 off**.
 Source: [Striver A2Z](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet),
 topics 2–15 only.
@@ -12,10 +12,10 @@ Status: `[ ] todo`  `[~] in progress`  `[x] mastered`
 
 | # | Topic | Mode | Problems |
 |---|---|---|---|
-| 1 | Arrays | revise | 9 (2 already solved) |
+| 1 | Arrays | **revision only** | 9 (6 solved/shaky; 3 new in revision slots) |
 | 2 | Hashing | revise | 3 |
 | 3 | Sorting | revise | 1 session (merge + quick, no LC) |
-| 4 | Binary Search | revise | 7 |
+| 4 | Binary Search | **revision only** | 7 new in revision slots |
 | 5 | Stacks & Queues | **new** | 8 (2 already solved) |
 | 6 | Strings (basic/medium) | revise | 4 |
 | 7 | Recursion | revise | 4 |
@@ -28,8 +28,8 @@ Status: `[ ] todo`  `[~] in progress`  `[x] mastered`
 | 14 | Graphs | **new** | 10 |
 | 15 | Greedy | **new** | 4 |
 
-**81 rows in `tracker.csv`** = 77 unsolved + 4 revision-only. Plus **3 mocks**.
-Row order = serving order.
+**81 rows in `tracker.csv`** = 73 active fresh + 10 revision-slot new (Arrays/Binary Search) + 4 revision-only. Plus **3 mocks**.
+Row order = serving order. Arrays and Binary Search unsolved rows are `status=deferred` as of 2026-12-15: they stay out of the daily fresh queue, and one is served as the **new question in a Saturday revision slot** alongside a due re-solve.
 
 **Out of scope until April:** DP, Tries, Strings (advanced), Maths/sieve,
 segment trees/Fenwick, Mo's, CHT, DP optimisations. No exceptions.
@@ -50,39 +50,28 @@ day ≈ +2 problems. The weekday cap is still a hard 60 min.
 
 ## Daily rhythm: revision is batched, not interleaved
 
-Revision and new problems are **separated at the day level**. That was the v3
-decision: 10-min daily revision was too short to actually re-solve a medium, and
-it fragmented every session.
+Revision runs **daily** using the confidence intervals, alongside 1 fresh
+problem. There is no hard time cap on the base list: finish 1 fresh + all due
+revisions. Extra work is **opt-in stretch** (`plan.py today --fresh N` or
+`--revision N`).
 
-| Day | Slot | Time |
+| Day | Base | Stretch (on request) |
 |---|---|---|
-| **Mon–Fri** | 1 fresh problem | 55 min |
-| **Sat** | **revision-only**: 2 re-solves | 2 × 25 min + stretch |
-| **Sun** | 1 fresh problem (or swap for 1 CSES) | 55 min + stretch |
+| **Mon–Sun** | 1 fresh + all confidence-due revisions | extra fresh and/or extra revision items |
+| **Sat** | 1 fresh (deferred Arrays/BS row if available) + due revisions | extra fresh/revision |
 
-### Weekend surplus rule
+### Stretch rule
 
-Extra hours on Saturday/Sunday are **optional and additive**. The planner always
-shows a `## 3. Stretch` section on Sat/Sun (and on request with
-`plan.py today --stretch`): the next 2 fresh problems + the next 2 due
-re-solves. Rules:
-
-1. **Revision first.** On Saturday, the 2 re-solves are not optional; surplus
-   goes to fresh problems only after those are logged.
-2. **Log everything normally** — `plan.py log <id> <conf> <min>` after each
+1. **Base first.** Due revisions + 1 fresh problem, in that order.
+2. **Stretch is only when asked.** Extra fresh or revision questions are added
+   via `--fresh N` / `--revision N`; they never appear by default.
+3. **Log everything normally** — `plan.py log <id> <conf> <min>` after each
    problem. The queue just moves on; no special accounting.
-3. **Surplus buys float, not scope.** It pulls the queue forward (so an ugly
+4. **Surplus buys float, not scope.** It pulls the queue forward (so an ugly
    week costs nothing) and moves the finish date earlier. It does *not* unlock
    DP/Tries/advanced-strings — those start in April regardless.
-4. **Stop at 3 problems/day.** The 4th problem in a day is where the quality
-   drops and the confidence numbers start lying. 2–3 h is the useful maximum.
-5. If you finish the 77 early, the "extra" is **revision depth** (3–4 Saturday
-   re-solves) and mocks — not new topics.
-
-Trade accepted: **2 targeted re-solves/week (~34 total) instead of ~100 rushed
-ones**. Triage rule: Saturdays serve **c ≤ 3 first**, then the oldest c = 4/5.
-Skip anything c = 5 unless it is a canonical. This is a bet that c ≥ 4 is
-genuinely solid — verify it at the Jan 3 and Mar 7 checkpoints.
+5. If you finish early, the "extra" is **revision depth** and mocks — not new
+   topics.
 
 ### The 55-minute fresh block
 
@@ -145,12 +134,13 @@ not ownership.
 ## Revision engine
 
 - On solve: `next = today + base[confidence]`; base = 1→1d, 2→3d, 3→7d,
-  4→14d, 5→30d. Shaky (c ≤ 2) → 2 days.
-- Sprint mode: revision only on **Saturday**, max **2** items, shaky first,
-  then oldest. No due-list, no overdue count, no debt.
+  4→14d, 5→30d. Shaky (c ≤ 2) → 1 day for c=1, 2 days for c=2.
+- Sprint mode: **daily** confidence-due revisions, shaky first, then oldest;
+  plus 1 fresh problem every day. Deferred Arrays/BS rows serve as Saturday's
+  fresh question.
 - A re-solve that needs notes is **not** a revision: log c=2, it comes back.
 
-## Mocks (replacing the Saturday revision slot)
+## Mocks (on the listed Saturdays — replaces that day's base block)
 
 | # | Date | Content |
 |---|---|---|
@@ -170,7 +160,7 @@ Interviews score the talking.
 
 ## Drop order on a bad day
 
-**Saturday revision → fresh problem → day off.** Never stack missed work onto
+**Due revisions → fresh problem → day off.** Never stack missed work onto
 tomorrow. Float covers lost days, not a 2-hour Tuesday.
 
 ## Honest risk register
@@ -180,9 +170,31 @@ tomorrow. Float covers lost days, not a 2-hour Tuesday.
 | Trees or graphs overrun (most likely) | D's +4 float; then drop Greedy's 4th and trim graphs to 8 |
 | Adherence < 70% for 2 weeks | cut to 65 problems: drop Sorting, Bit's 4th, Greedy's 3rd–4th, 2 Trees |
 | "Just one DP problem" creep | out of scope; park it in an `apr-plan.md` |
-| Revision feels too sparse | at M1/M3, add a 3rd Saturday item (the 60 min has ~10 min spare) |
-| 60 min becomes 100 on a weekday | timer; the weekday cap is non-negotiable |
+| Revision gap grows too long | daily due-list serves c=1 next day; stretch only on request |
+| Session expands indefinitely | base is 1 fresh + due revisions; extra questions only when asked |
 | Weekend surplus becomes the new baseline | surplus is optional, never expected; the plan is sized to 1 h/day |
+
+## What changed on 2026-12-16
+
+- **Daily confidence revision:** sprint mode serves all due revisions every day
+  (shaky first, then oldest) alongside 1 fresh problem.
+- **No hard 60-min cap on base:** finish 1 fresh + due revisions; stretch is
+  opt-in via `plan.py today --fresh N` / `--revision N` / `--stretch`.
+- **Saturday is no longer revision-only:** it serves 1 fresh question (using a
+  deferred Arrays/Binary Search row when available) + due revisions.
+- `status` pace now counts every non-off day as a fresh slot.
+
+## What changed on 2026-12-15
+
+- **Arrays and Binary Search are revision-only for now.** Remaining unsolved
+  Arrays rows (`Set Matrix Zeroes`, `Spiral Matrix`, `Maximum Product Subarray`)
+  and all 7 Binary Search rows are `deferred` at the bottom of `tracker.csv`.
+- **New/remaining topics moved up** in the fresh queue: Hashing → Sorting →
+  Stacks & Queues → Strings → Recursion → Linked List → Bit → Sliding Window →
+  Two Pointers → Trees → BST → Heaps → Greedy → Graphs.
+- **Saturday revision slots** serve 1 due re-solve (shaky first) + 1 new
+  Arrays/Binary Search question from the deferred queue. Solved/shaky Arrays
+  rows stay in the normal revision rotation.
 
 ## What changed on 2026-12-04 (v3)
 

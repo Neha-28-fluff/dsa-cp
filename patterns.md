@@ -1,7 +1,9 @@
 # Pattern Checklist — 4-month sprint
 
 Progress metric is **patterns owned**, not problems solved. Reset 2026-12-04 to
-match the 81-row queue in `tracker.csv`. A pattern is `solid` only when **two
+match the 81-row queue in `tracker.csv`. **2026-12-15:** Arrays and Binary Search
+fresh rows are `deferred` — served as the new question in Saturday revision
+slots, not in the daily fresh queue. A pattern is `solid` only when **two
 different problems** on it are solved cold in ≤ 35 min, correct complexity, no
 hints. Re-solving a known problem does not count.
 
@@ -18,8 +20,8 @@ Status: `untouched` · `learning` · `shaky` · `solid`
 | Arrays | prefix product | untouched | Maximum Product Subarray | |
 | Hashing | hash set | learning | Longest Consecutive Sequence | c=2 → c=3 revision 2026-12-13; needs a fresh variant |
 | Hashing | keyed grouping | untouched | Group Anagrams | |
-| Hashing | prefix + count map | untouched | Subarray Sum Equals K | |
-| Sorting | divide & conquer | learning | Merge Sort + Quick Sort | 1621 c=3 (sort+count) |
+| Hashing | prefix + count map | **shaky** | Subarray Sum Equals K | c=1 2026-12-16 (needed the optimal idea); re-solve Sat 2026-12-19 |
+| Sorting | divide & conquer | learning | Merge Sort + Quick Sort | c=1 2026-12-16 (merge base-case bug, `len(arr)` vs `l>=r`); 1621 c=3 (sort+count) |
 | Binary Search | bounds | untouched | Lower/Upper Bound, First/Last | |
 | Binary Search | rotated array | untouched | Search in Rotated Sorted Array | |
 | Binary Search | BS on answer | untouched | Koko / Ship Packages | |

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Daily planner for the A2Z + CP plan.
 
-  python3 tools/plan.py today              # write today.md (2 fresh + CP + revision)
+  python3 tools/plan.py today              # write today.md (1 fresh + all due revisions)
+  python3 tools/plan.py today --fresh 2    # stretch: add extra fresh question(s)
+  python3 tools/plan.py today --revision 1 # stretch: add next revision item(s)
   python3 tools/plan.py log ID CONF [MIN]  # first solve OR revision, reschedules
   python3 tools/plan.py status             # counts + what is due
   python3 tools/plan.py due                # revision queue, oldest first
   python3 tools/plan.py skip ID            # remove a problem from the queue
-  python3 tools/plan.py sprint YYYY-MM-DD  # 4-month mode: 1 problem + 1 revision, 60 min
+  python3 tools/plan.py sprint YYYY-MM-DD  # 4-month mode: daily confidence revision
   python3 tools/plan.py sprint off         # back to the normal load
   python3 tools/plan.py exam YYYY-MM-DD    # 1 problem + 1 revision/day until then
 
@@ -80,7 +82,7 @@ def sprint_cfg():
 
 
 def sprint_mode(day):
-    """True inside the sprint window (1 fresh Mon-Fri/Sun, revision-only Sat)."""
+    """True inside the sprint window (1 fresh daily + confidence-due revisions)."""
     cfg = sprint_cfg()
     start = cfg["start"] or cfg["end"]
     return bool(start and cfg["end"]) and start <= day <= cfg["end"]
@@ -117,7 +119,7 @@ def pick(rows, track, n, status="todo"):
     return [r for r in rows if r["track"] == track and r["status"] == status][:n]
 
 
-def cmd_today(stretch=False):
+def cmd_today(extra_fresh=0, extra_rev=0):
     rows = load()
     day = today()
     exam = exam_mode(day)
@@ -130,10 +132,9 @@ def cmd_today(stretch=False):
         sprint_rest = day in cfg["off"]
         if sprint_rest:
             fresh_n, cp_n, rev_cap = 0, 0, 0
-        elif day.weekday() == 5:          # Saturday: revision only
-            fresh_n, cp_n, rev_cap = 0, 0, 2
         else:
-            fresh_n, cp_n, rev_cap = 1, 0, 0
+            # Daily: 1 fresh + every confidence-due revision.
+            fresh_n, cp_n, rev_cap = 1, 0, len(rows)
     else:
         fresh_n, cp_n, rev_cap = DAY_PLAN[day.weekday()]
     log = "python3 tools/plan.py log {id} <1-5> <minutes>"
@@ -145,8 +146,8 @@ def cmd_today(stretch=False):
                   "1 problem + 1 revision, ~45 min. Habit, not volume.", ""]
     elif sprint:
         cfg = sprint_cfg()
-        lines += [f"**Sprint mode** (until {cfg['end']}) — 60 min hard stop. "
-                  "1 fresh Mon–Fri/Sun · revision-only Sat.", ""]
+        lines += [f"**Sprint mode** (until {cfg['end']}) — 1 fresh daily + "
+                  "confidence-scheduled revisions. Stretch on request.", ""]
 
     if (day.weekday() == 4 and not exam and not sprint) or sprint_rest:
         why = "Friday" if day.weekday() == 4 else "Off-list day"
@@ -163,6 +164,11 @@ def cmd_today(stretch=False):
     else:
         due.sort(key=lambda r: r["next_revision"])
     rev = due[:rev_cap]
+    # Arrays/Binary Search fresh rows are parked as revision-slot new rows;
+    # serve one as Saturday's daily fresh question so the regular queue moves.
+    deferred = [r for r in rows if r["track"] == "dsa" and r["status"] == "deferred"]
+    if sprint and day.weekday() == 5 and deferred and fresh_n:
+        fresh = deferred[:fresh_n]
 
     sat_contest = day.weekday() == 5 and contest_week(day) and not exam and not sprint
     if sat_contest:
@@ -191,10 +197,7 @@ def cmd_today(stretch=False):
             "",
         ]
     if not fresh and not cps and not sat_contest:
-        if sprint and day.weekday() == 5:
-            lines += ["_Revision-only day. No fresh problem._", ""]
-        else:
-            lines += ["_Queue empty — add the next block to tracker.csv._", ""]
+        lines += ["_Queue empty — add the next block to tracker.csv._", ""]
     for i, r in enumerate(fresh, 1):
         lines.append(
             f"{i}. [ ] **{r['problem']}** — {r['source']} · {r['difficulty']} · "
@@ -220,69 +223,85 @@ def cmd_today(stretch=False):
         if exam:
             lines.append("_CP paused for exams._")
         elif sprint:
-            lines.append("_CP is optional — swap a Sunday's fresh problem for one CSES row._")
+            lines.append("_CP is optional — ask for a CSES swap on a stretch day._")
         else:
             lines.append("_CP runs Tue / Thu / Sun._")
     lines.append("")
 
     # ---- Section 2 ----
-    rev_head = ("## 2. Revision (2 re-solves, 25 min each, from scratch)"
+    rev_head = ("## 2. Revision — confidence-due (re-solve from scratch)"
                 if sprint else "## 2. Revision (re-solve from scratch, max 15 min)")
     lines += [rev_head, ""]
     if not rev:
-        if sprint and day.weekday() != 5:
-            lines += ["_Revision runs Saturday — today is fresh-only._"]
-        elif sprint and day.weekday() == 5:
-            lines += ["_Nothing due. Sit the mock or take the day._"]
-        else:
-            lines += ["_Nothing due. A new tracker starts empty — this fills up as you solve._"]
+        lines += ["_Nothing due today — confidence intervals reschedule automatically._"]
     for r in rev:
-        flag = " (shaky)" if r["status"] == "shaky" else ""
-        lines.append(
-            f"- [ ] **{r['problem']}** — c={r['confidence']} · due {r['next_revision']}{flag}"
-        )
-        lines.append(f"  - {r['url']} · log: `{log.format(id=r['id'])}`")
+        if r["status"] == "deferred":
+            lines.append(
+                f"- [ ] **{r['problem']}** — new Arrays/BS revision-slot question · "
+                f"{r['topic']} / {r['pattern']}"
+            )
+            lines.append(f"  - {r['url']} · log: `{log.format(id=r['id'])}`")
+        else:
+            flag = " (shaky)" if r["status"] == "shaky" else ""
+            lines.append(
+                f"- [ ] **{r['problem']}** — c={r['confidence']} · due {r['next_revision']}{flag}"
+            )
+            lines.append(f"  - {r['url']} · log: `{log.format(id=r['id'])}`")
     lines.append("")
 
-    # ---- Section 3: weekend surplus (optional) ----
+    # ---- Section 3: optional stretch (only when asked) ----
     stretch_shown = False
-    weekend = sprint and day.weekday() in (5, 6)
-    if sprint and (stretch or weekend):
+    if sprint and (extra_fresh or extra_rev):
         chosen = {r["id"] for r in fresh} | {r["id"] for r in rev}
-        extra_fresh = [r for r in rows if r["track"] == "dsa"
-                       and r["status"] == "todo" and r["id"] not in chosen][:2]
-        extra_rev = [r for r in due if r["id"] not in chosen][:2]
-        if extra_fresh or extra_rev:
-            lines += ["## 3. Stretch (only with extra hours — log normally)", ""]
-            for r in extra_fresh:
+        more_fresh = [r for r in rows if r["track"] == "dsa"
+                      and r["status"] == "todo" and r["id"] not in chosen][:extra_fresh] if extra_fresh else []
+        upcoming = [r for r in rows if r["status"] in ("done", "shaky")
+                    and r["id"] not in chosen]
+        upcoming.sort(key=lambda r: (r["next_revision"] or "9999-99-99",
+                                     int(r["confidence"] or 9)))
+        more_rev = upcoming[:extra_rev] if extra_rev else []
+        if more_fresh or more_rev:
+            lines += ["## 3. Stretch — extra requested (log normally)", ""]
+            for r in more_fresh:
                 lines.append(f"- [ ] **{r['problem']}** — {r['difficulty']} · {r['topic']} / {r['pattern']}")
                 lines.append(f"  - {r['url']} · log: `{log.format(id=r['id'])}`")
-            for r in extra_rev:
-                lines.append(f"- [ ] **{r['problem']}** (re-solve) — c={r['confidence']}")
+            for r in more_rev:
+                when = r["next_revision"] or "—"
+                lines.append(f"- [ ] **{r['problem']}** (extra revision, next due {when}) — c={r['confidence']}")
                 lines.append(f"  - {r['url']} · log: `{log.format(id=r['id'])}`")
-            lines.append("")
-            lines.append("_Surplus buys float for a bad week — it does not expand scope._")
             lines.append("")
             stretch_shown = True
 
     # ---- Rules ----
-    cap = "45 min" if exam else ("60 min" if sprint else "90 min")
-    lines += [
-        "---",
-        "**Rules**",
-        f"- Hard stop {cap}. Unfinished work moves to tomorrow's slot — never on top.",
-        ("- A re-solve that needs notes is not a revision: log it c=2 and it comes back."
-         if sprint else
-         "- Revision is a 15-min re-solve; if you cannot start, it is a re-learn, not a revision."),
-        "- Log confidence immediately after submitting: 5 cold/optimal, 4 one bug, 3 hint,",
-        "  2 needed the idea, 1 could not solve.",
-    ]
-    if stretch_shown:
-        lines.append("- Base block is 60 min; stretch is optional, max 3 problems today.")
-    lines += (["- Drop order on a bad day: revision → the problem → 10-min concept drill only."]
-              if exam else (["- Drop order on a bad day: revision → fresh → day off. Never store debt.",
-                             "- Saturday revision: 2 items, 25 min each, re-solve from scratch."]
-              if sprint else ["- Drop order on a bad day: CP → second problem → day off."]))
+    if sprint:
+        lines += [
+            "---",
+            "**Rules**",
+        ]
+        if stretch_shown:
+            lines.append("- Stretch list shown because you asked for extra fresh/revision items.")
+        lines += [
+            "- Base daily: 1 fresh + all confidence-due revisions. No clock — finish the list.",
+            "- Stretch is opt-in: ask for extra fresh or revision questions.",
+            "- A re-solve that needs notes is not a revision: log it c=2 and it comes back.",
+            "- Log confidence immediately: 5 cold/optimal, 4 one bug, 3 hint,",
+            "  2 needed the idea, 1 could not solve.",
+            "- Drop order on a bad day: revisions → fresh → day off. Never store debt.",
+        ]
+    else:
+        cap = "45 min" if exam else "90 min"
+        lines += [
+            "---",
+            "**Rules**",
+            f"- Hard stop {cap}. Unfinished work moves to tomorrow's slot — never on top.",
+            "- Revision is a 15-min re-solve; if you cannot start, it is a re-learn, not a revision.",
+            "- Log confidence immediately after submitting: 5 cold/optimal, 4 one bug, 3 hint,",
+            "  2 needed the idea, 1 could not solve.",
+        ]
+        if exam:
+            lines.append("- Drop order on a bad day: revision → the problem → 10-min concept drill only.")
+        else:
+            lines.append("- Drop order on a bad day: CP → second problem → day off.")
 
     text = "\n".join(lines) + "\n"
     TODAY.write_text(text)
@@ -337,7 +356,7 @@ def planned_slots(day):
         return 0
     n, d = 0, start
     while d <= day:
-        if d not in cfg["off"] and d.weekday() != 5:
+        if d not in cfg["off"]:
             n += 1
         d += timedelta(days=1)
     return n
@@ -349,7 +368,7 @@ def cmd_status():
     if exam_mode(day):
         print(f"exam mode until {EXAM_FILE.read_text().strip()} — 1 fresh + 1 revision/day")
     elif sprint_mode(day):
-        print(f"sprint until {sprint_cfg()['end']} — 1 fresh Mon–Fri/Sun, revision-only Sat, 60 min")
+        print(f"sprint until {sprint_cfg()['end']} — 1 fresh daily + confidence-due revisions")
         start = sprint_cfg()["start"]
         planned = planned_slots(day)
         done_new = sum(1 for r in rows if r["track"] == "dsa" and r["solved_on"]
@@ -359,12 +378,15 @@ def cmd_status():
         print(f"pace: {done_new} solved / {planned} slots → {verdict} (weekend surplus shows here)")
     due = [r for r in rows if is_due(r, day)]
     todo = [r for r in rows if r["status"] == "todo"]
+    deferred = [r for r in rows if r["status"] == "deferred"]
     done = [r for r in rows if r["status"] in ("done", "shaky")]
     shaky = [r for r in rows if r["status"] == "shaky"]
     cps = [r for r in done if r["confidence"].isdigit()]
     avg = sum(int(r["confidence"]) for r in cps) / len(cps) if cps else 0
     print(f"todo {len(todo)} ({sum(r['track']=='dsa' for r in todo)} dsa, "
           f"{sum(r['track']=='cp' for r in todo)} cp)")
+    if deferred:
+        print(f"revision-slot new (Arrays/BS): {len(deferred)}")
     print(f"solved {len(done)}  shaky {len(shaky)}  avg confidence {avg:.1f}")
     print(f"due for revision today: {len(due)}")
     for r in due[:10]:
@@ -412,7 +434,7 @@ def cmd_sprint(args):
     off = " ".join(sorted(d.isoformat() for d in cfg["off"]))
     body = f"start {start}\nend {end}\n" + "".join(f"off {d}\n" for d in sorted(cfg["off"]))
     SPRINT_FILE.write_text(body)
-    print(f"sprint {start} → {end} — 1 fresh Mon–Fri/Sun, revision-only Sat, 60 min")
+    print(f"sprint {start} → {end} — 1 fresh daily + confidence-due revisions")
 
 
 def cmd_off(args):
@@ -450,11 +472,49 @@ def cmd_skip(args):
     print(f"skipped {args[0]}")
 
 
+def parse_today_args(args):
+    """Parse optional stretch flags: --stretch, --fresh [N], --revision [N]."""
+    extra_fresh = extra_rev = 0
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--stretch":
+            extra_fresh = max(extra_fresh, 1)
+            extra_rev = max(extra_rev, 1)
+            i += 1
+        elif a in ("--fresh", "--extra-fresh", "--stretch-fresh"):
+            n = 1
+            if i + 1 < len(args) and args[i + 1].isdigit():
+                n = int(args[i + 1])
+                i += 1
+            extra_fresh += n
+            i += 1
+        elif a in ("--revision", "--extra-revision", "--stretch-revision"):
+            n = 1
+            if i + 1 < len(args) and args[i + 1].isdigit():
+                n = int(args[i + 1])
+                i += 1
+            extra_rev += n
+            i += 1
+        elif a.startswith("--fresh=") or a.startswith("--revision="):
+            key, val = a.split("=", 1)
+            if val.isdigit():
+                if key == "--fresh":
+                    extra_fresh += int(val)
+                else:
+                    extra_rev += int(val)
+            i += 1
+        else:
+            i += 1
+    return extra_fresh, extra_rev
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "today"
     args = sys.argv[2:]
     if cmd == "today":
-        cmd_today(stretch="--stretch" in args)
+        extra_fresh, extra_rev = parse_today_args(args)
+        cmd_today(extra_fresh=extra_fresh, extra_rev=extra_rev)
     elif cmd == "log":
         cmd_log(args)
     elif cmd == "status":
