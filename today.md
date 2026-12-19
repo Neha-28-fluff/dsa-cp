@@ -1,28 +1,28 @@
-# Today — Wed 2026-12-16
+# Today — Sat 2026-12-19
 
 **Sprint mode** (until 2027-03-31) — 1 fresh daily + confidence-scheduled revisions. Stretch on request.
 
-Focus: Stacks & Queues
-Topic progress: **Stacks & Queues 2/8** · queue 59 fresh left
+Focus: Arrays
+Topic progress: **Arrays 8/9** · queue 57 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Next Greater Element I** — LC · Easy · Stacks & Queues / monotonic stack
-   - https://leetcode.com/problems/next-greater-element-i/
-   - file: `~/learn/goals/dsa-cp/dsa/stack-next-greater-element-i.py` · log: `python3 tools/plan.py log stack-next-greater-element-i <1-5> <minutes>`
+1. [ ] **Set Matrix Zeroes** — LC · Medium · Arrays / in-place markers
+   - https://leetcode.com/problems/set-matrix-zeroes/
+   - file: `~/learn/goals/dsa-cp/dsa/array/arr-set-matrix-zeroes.py` · log: `python3 tools/plan.py log arr-set-matrix-zeroes <1-5> <minutes>`
 
 _CP is optional — ask for a CSES swap on a stretch day._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Group Anagrams** — c=1 · due 2026-12-16 (shaky)
-  - https://leetcode.com/problems/group-anagrams/ · log: `python3 tools/plan.py log hash-group-anagrams <1-5> <minutes>`
-- [ ] **Next Permutation** — c=1 · due 2026-12-16 (shaky)
+- [ ] **Daily Temperatures** — c=1 · due 2026-12-19 (shaky)
+  - https://leetcode.com/problems/daily-temperatures/ · log: `python3 tools/plan.py log stack-daily-temperatures <1-5> <minutes>`
+- [ ] **Subarray Sum Equals K** — c=2 · due 2026-12-19 (shaky)
+  - https://leetcode.com/problems/subarray-sum-equals-k/ · log: `python3 tools/plan.py log hash-subarray-sum-k <1-5> <minutes>`
+- [ ] **Merge Sort + Quick Sort (implement)** — c=2 · due 2026-12-19 (shaky)
+  - https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet · log: `python3 tools/plan.py log sort-merge-quick <1-5> <minutes>`
+- [ ] **Next Permutation** — c=2 · due 2026-12-19 (shaky)
   - https://leetcode.com/problems/next-permutation/ · log: `python3 tools/plan.py log arr-next-permutation <1-5> <minutes>`
-- [ ] **Majority Element II** — c=2 · due 2026-12-16 (shaky)
-  - https://leetcode.com/problems/majority-element-ii/ · log: `python3 tools/plan.py log arr-majority-ii <1-5> <minutes>`
-- [ ] **Distinct Numbers** — c=3 · due 2026-11-26
-  - https://cses.fi/problemset/task/1621 · log: `python3 tools/plan.py log cses-1621 <1-5> <minutes>`
 
 ---
 **Rules**

@@ -1,5 +1,5 @@
 # Problem: Distinct Numbers | Source: CSES | Pattern: sorting
-# Solved: 2026-11-19 | Confidence: 3(needed a hint for optimal) | Time: 15
+# Solved: 2026-12-17 | Confidence: 3 | Time: 2 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute: O(n^2) time and O(n) space - make an array for storing distinct numbers and for each number in arr, check if its already in distinct array, if not then add in distinct. return len of distinct.
@@ -20,6 +20,7 @@
 #   It breaks if the data wraps lines. Robust: `data = sys.stdin.buffer.read().split()`.
 # - Brute O(n^2) is the `x not in list` scan — the fix is a hash set, not a smarter
 #   scan. `in` on a list is the same trap as `in` on a str.
+
 import sys
 input = sys.stdin.readline
 

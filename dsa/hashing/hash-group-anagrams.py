@@ -1,9 +1,13 @@
 # Problem: Group Anagrams | Source: LC | Pattern: hashing / key by sorted/count
-# Solved: 2026-12-15 | Confidence: 1  | Time: 20 min
+# Solved: 2026-12-17 | Confidence: 3  | Time: 2 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # create a key for each string by sorting its characters and use that key to group anagrams together in a dictionary.
 #
+# my point to remember:
+# remember to use ''.join() to convert the sorted list of characters back to a string to use as a key in the dictionary.
+# use setdefault() to simplify the code for adding to the dictionary.
+
 # Complexity: O(N * M log M) time, O(N * M) space
 # where N is the number of strings and M is the average length of the strings.
 #

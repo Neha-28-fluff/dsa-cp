@@ -1,5 +1,5 @@
 # Problem: Next Permutation | Source: LC | Pattern: arrays / index math
-# Solved: 2026-12-15 | Confidence: 1 | Time: 40 min
+# Solved: 2026-12-19 | Confidence: 3 | Time: 15 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # 1. Brute Force – Generate all permutations
@@ -45,6 +45,10 @@
 # - Time: O(N).
 # - Space: O(1) auxiliary space.
 #
+# My points to remember:
+# - brute: remember the tuple conversion for index finding
+# - better and optimal differ in the last step: better uses sorting, optimal uses reversing; remember the (if idx != 1) check for the pivot existence before proceeding to find the successor and swap.
+# 
 # REMEMBER (added after review):
 # - ...
 
@@ -56,16 +60,15 @@ class Solution:
         """
         # brute
         # all_perms = sorted(set(permutations(nums)))
-        # cur = tuple(nums)
-        # idx = all_perms.index(cur)
-        # if idx == len(all_perms) - 1:
+        # idx = all_perms.index(tuple(nums))
+        # if idx == len(nums) - 1:
         #     nums[:] = all_perms[0]
         # else:
         #     nums[:] = all_perms[idx+1]
 
         n = len(nums)
         idx = -1
-        for i in range(n-2, -1,-1):
+        for i in range(n-2, -1, -1):
             if nums[i] < nums[i+1]:
                 idx = i
                 break
@@ -74,14 +77,14 @@ class Solution:
                 if nums[i] > nums[idx]:
                     nums[i], nums[idx] = nums[idx], nums[i]
                     break
-
-        #  better
+        # better
         # nums[idx+1:] = sorted(nums[idx+1:])
 
         # optimal
-        l = idx+1
-        r = n-1
-        while l < r:
-            nums[l], nums[r] = nums[r], nums[l]
-            l += 1
-            r -= 1
+        i = idx+1
+        j = n-1
+        while i <= j:
+            nums[i], nums[j] = nums[j], nums[i]
+            i += 1
+            j -= 1
+            

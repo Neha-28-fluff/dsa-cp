@@ -1,5 +1,5 @@
 # Problem: Majority Element II | Source: LC 229 | Pattern: Boyer-Moore
-# Solved: 2026-12-14 | Confidence: 2 (for optimal solution) | Time: 15 min
+# Solved: 2026-12-17 | Confidence: 3 | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 #  brute: use dict to count occurrences of each number, then check which numbers have counts greater than n/3
@@ -13,6 +13,14 @@
 #  we want ceiling of n/3, so we can use (n//3) + 1 to get the threshold for majority elements if using >= and we want to use > for the count check. (n//3) + 1 is the same as ceil(n/3) for positive integers.
 # - brute - remember to use dict.get(key, default) to avoid KeyError when key not present in dict
 # - Boyer-Moore Voting Algorithm: for optimal solution, also use nums.count(candidate) to verify if the candidate is indeed a majority element after processing all numbers.
+# remeber 5 cases including else (in which both counts dec by 1) and use .count()
+# Remember this condition priority
+# For Boyer-Moore Voting Algorithm (n/3), always follow this order:
+# 1. Check whether the element matches candidate 1.
+# 2. Check whether the element matches candidate 2.
+# 3. Check whether candidate 1's count is zero.
+# 4. Check whether candidate 2's count is zero.
+# 5. Otherwise, decrement both counts.
 # 
 # REMEMBER (added after review):
 # - At most TWO values can appear > n/3 times, so two candidates are enough.
@@ -57,6 +65,7 @@ class Solution:
             else:
                 cnt1 -= 1
                 cnt2 -= 1
+
 
         n = len(nums)
         if nums.count(num1) > n//3:

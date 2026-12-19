@@ -1,5 +1,5 @@
 # Problem: Merge Sort + Quick Sort (implement) | Source: A2Z | Pattern: divide & conquer
-# Solved: 2026-12-16 | Confidence: 1 | Time: 20 min
+# Solved: 2026-12-19 | Confidence: 3(knew the approach but needed to implement it correctly) | Time: 20 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # merge sort: divide the array into halves recursively until we reach arrays of size 1, then merge them back together in sorted order.
