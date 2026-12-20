@@ -1,5 +1,5 @@
 # Problem: Next Greater Element I | Source: LC | Pattern: monotonic stack
-# Solved: 2026-12-18 | Confidence: 2(knew the approach but confused when to pop ) | Time: 15 min
+# Solved: 2026-12-20 | Confidence: 2(knew the approach but forgot appending, the -1 thingy for the remaining elements, knew we were storing indices but messed up the greater element assignment) | Time: 15 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - For every element in nums1, find its position in nums2, then search to its right until you find the first greater element.
@@ -17,7 +17,13 @@
 # better - O(n2^2 + n1) time, O(n2) space
 # optimal - O(n2 + n1) time, O(n2) space
 #
+# my points to remember:
+# - pop when cur element is greater than stack top
+# 
 # REMEMBER (added after review):
+# - After the loop, every element still on the stack has no NGE → set d[x] = -1.
+# - The map stores value -> NGE (not index): when popping `smaller`, set d[smaller] = i.
+# - Push every element; the stack holds values waiting for a greater element.
 # - ...
 
 

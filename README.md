@@ -19,6 +19,18 @@ tools/plan.py   # today / log / status / due / sprint / off / skip
 archive/        # old workbooks (untracked)
 ```
 
+## "todays ques"
+
+When I say **"todays ques"**, run:
+
+```bash
+python3 tools/plan.py prep
+```
+
+It writes `today.md`, creates any missing topic folders and template problem
+files for today's fresh + revision questions, and prints the list of links +
+file paths. Then I solve from those links and log with `plan.py log`.
+
 ## Daily
 
 ```bash
@@ -31,6 +43,9 @@ python3 tools/plan.py today --stretch        # stretch: 1 extra fresh + 1 revisi
 ```
 
 Daily: 1 fresh problem + all confidence-due revisions. Stretch is optional and opt-in.
+
+**Sundays from 2026-12-27:** the fresh slot is one **CSES/CP** problem instead of
+DSA (revisions unchanged).
 
 ## File header (write before coding, not after)
 

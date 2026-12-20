@@ -1,5 +1,5 @@
 # Problem: Valid Parentheses | Source: LC | Pattern: stack matching
-# Solved: 2026-12-13 | Confidence: 3 | Time: 4 min
+# Solved: 2026-12-20 | Confidence: 4 | Time: 3 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # use stack - store opening brackets and pop when closing brackets are found. if stack empty when encountered closing brackets (cuz no corresponding opening bracket) or stack not empty at end, then return false

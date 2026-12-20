@@ -1,5 +1,5 @@
 # Problem: Maximum Subarray | Source: LC | Pattern: Kadane
-# Solved: 2026-12-13 | Confidence: 3 | Time: 1.5 min
+# Solved: 2026-12-13 | Confidence: 4(cur += i after checking if cur < 0, not before) | Time: 1.5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # Take a sum variable and keep adding the current element to it.
@@ -10,6 +10,7 @@
 #
 # My points to review:
 #  - forgot the kadane's approach
+#  - cur += i after checking if cur < 0, not before
 # 
 # REMEMBER (added after review):
 # this called kadane's algo

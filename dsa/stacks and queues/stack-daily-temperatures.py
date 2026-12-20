@@ -3,7 +3,8 @@
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute: use nested loops and use j-i when warmer day found
-# optimal: use a monotonic dec stack to store indices and pop when warmer day found using while loop, while condition -> keep popping until current temp is warmer than stack top temp, then store the difference in ans array
+# optimal: pop when cur temp is warmer(greater) than stack top temp 
+# use a monotonic dec stack to store indices and pop when warmer day found using while loop, while condition -> keep popping until current temp is warmer than stack top temp, then store the difference in ans array
 #
 # Complexity: O(...) time, O(...) space
 # brute: O(n^2) time, O(n) space

@@ -29,6 +29,9 @@ TODAY = ROOT / "today.md"
 EXAM_FILE = ROOT / ".exam-mode"
 SPRINT_FILE = ROOT / ".sprint-mode"
 
+# Sundays from this date: the fresh slot is one CSES/CP problem instead of DSA.
+CP_SUNDAY_START = date(2026, 12, 27)
+
 BASE = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}
 SHAKY_BASE = {1: 1, 2: 2}
 
@@ -93,6 +96,60 @@ FIELDS = [
     "next_revision", "time_min", "file",
 ]
 
+# Topic -> folder under dsa/ (matches the existing layout)
+TOPIC_DIR = {
+    "Arrays": "array",
+    "Hashing": "hashing",
+    "Sorting": "sorting",
+    "Binary Search": "binary search",
+    "Stacks & Queues": "stacks and queues",
+    "Strings": "strings",
+    "Recursion": "recursion",
+    "Linked List": "linked-list",
+    "Bit Manipulation": "bit-manipulation",
+    "Sliding Window": "sliding-window",
+    "Two Pointers": "two-pointers",
+    "Binary Trees": "binary-trees",
+    "Binary Search Trees": "binary-search-trees",
+    "Heaps": "heaps",
+    "Graphs": "graphs",
+    "Greedy": "greedy",
+}
+
+TEMPLATE = """# Problem: {problem} | Source: {source} | Pattern: {topic} / {pattern}
+# Solved: YYYY-MM-DD | Confidence: <1-5> | Time: <min>
+#
+# MY INSIGHT (my words, 1-2 lines):
+# Complexity: O(...) time, O(...) space
+#
+# REMEMBER (added after review):
+# - ...
+
+
+class Solution:
+    pass
+"""
+
+
+def target_rel(row):
+    """Relative file path for a tracker row, normalized into its topic folder."""
+    f = (row.get("file") or "").strip()
+    prefix = "~/learn/goals/dsa-cp/"
+    rel = f[len(prefix):] if f.startswith(prefix) else f
+    parts = Path(rel).parts if rel else ()
+    if len(parts) >= 2 and parts[0] in ("dsa", "cp"):
+        base, rest = parts[0], parts[1:]
+    else:
+        base, rest = ("cp" if row["track"] == "cp" else "dsa"), parts
+    name = rest[-1] if rest else row["id"] + ".py"
+    if len(rest) > 1:
+        return Path(base, *rest)
+    if row["track"] == "cp":
+        slug = "sorting"
+    else:
+        slug = TOPIC_DIR.get(row["topic"], row["topic"].lower().replace(" & ", "-").replace(" ", "-"))
+    return Path(base) / slug / name
+
 
 def load():
     with TRACKER.open(newline="") as f:
@@ -130,8 +187,12 @@ def cmd_today(extra_fresh=0, extra_rev=0):
     elif sprint:
         cfg = sprint_cfg()
         sprint_rest = day in cfg["off"]
+        cp_todo = any(r["track"] == "cp" and r["status"] == "todo" for r in rows)
         if sprint_rest:
             fresh_n, cp_n, rev_cap = 0, 0, 0
+        elif day.weekday() == 6 and day >= CP_SUNDAY_START and cp_todo:
+            # Sunday = CP day: one CSES problem in the fresh slot, no DSA fresh.
+            fresh_n, cp_n, rev_cap = 0, 1, len(rows)
         else:
             # Daily: 1 fresh + every confidence-due revision.
             fresh_n, cp_n, rev_cap = 1, 0, len(rows)
@@ -148,6 +209,8 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         cfg = sprint_cfg()
         lines += [f"**Sprint mode** (until {cfg['end']}) — 1 fresh daily + "
                   "confidence-scheduled revisions. Stretch on request.", ""]
+        if cp_n:
+            lines += ["**Sunday = CP day** — one CSES problem in the fresh slot.", ""]
 
     if (day.weekday() == 4 and not exam and not sprint) or sprint_rest:
         why = "Friday" if day.weekday() == 4 else "Off-list day"
@@ -178,6 +241,10 @@ def cmd_today(extra_fresh=0, extra_rev=0):
     for r in fresh:
         if r["topic"] not in focus:
             focus.append(r["topic"])
+    for r in cps:
+        label = f"CP / {r['pattern']}"
+        if label not in focus:
+            focus.append(label)
     lines.append("Focus: " + (" + ".join(focus) if focus else "—"))
     if sprint and fresh:
         t = fresh[0]["topic"]
@@ -186,6 +253,12 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         total = sum(1 for r in rows if r["track"] == "dsa" and r["topic"] == t)
         done = total - left
         lines.append(f"Topic progress: **{t} {done}/{total}** · queue {sum(1 for r in rows if r['status']=='todo' and r['track']=='dsa')} fresh left")
+    elif sprint and cps:
+        left = sum(1 for r in rows if r["track"] == "cp"
+                   and r["status"] in ("todo", "shaky"))
+        total = sum(1 for r in rows if r["track"] == "cp")
+        done = total - left
+        lines.append(f"Topic progress: **CP {done}/{total}** · queue {sum(1 for r in rows if r['status']=='todo' and r['track']=='cp')} CP left")
     lines.append("")
 
     # ---- Section 1 ----
@@ -223,7 +296,10 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         if exam:
             lines.append("_CP paused for exams._")
         elif sprint:
-            lines.append("_CP is optional — ask for a CSES swap on a stretch day._")
+            if day.weekday() == 6 and day < CP_SUNDAY_START:
+                lines.append(f"_CP runs every Sunday from {CP_SUNDAY_START.isoformat()} (one CSES in the fresh slot)._")
+            else:
+                lines.append("_CP runs every Sunday (one CSES in the fresh slot)._")
         else:
             lines.append("_CP runs Tue / Thu / Sun._")
     lines.append("")
@@ -308,6 +384,53 @@ def cmd_today(extra_fresh=0, extra_rev=0):
     print(text)
 
 
+def cmd_prep(extra_fresh=0, extra_rev=0):
+    """'todays ques': write today.md, create missing folders/template files,
+    print the links."""
+    import contextlib
+    import io
+    import re
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        cmd_today(extra_fresh=extra_fresh, extra_rev=extra_rev)
+    text = TODAY.read_text()
+    ids = re.findall(r"plan\.py log ([A-Za-z0-9_-]+) ", text)
+    rows = load()
+    changed = False
+    created = []
+    for pid in dict.fromkeys(ids):
+        row = next((r for r in rows if r["id"] == pid), None)
+        if row is None:
+            continue
+        rel = target_rel(row)
+        path = ROOT / rel
+        want = "~/learn/goals/dsa-cp/" + rel.as_posix()
+        if row.get("file") != want:
+            row["file"] = want
+            changed = True
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            path.write_text(TEMPLATE.format(
+                problem=row["problem"], source=row["source"],
+                topic=row["topic"], pattern=row["pattern"]))
+            created.append(rel)
+    if changed:
+        save(rows)
+
+    print(text.split("---")[0].rstrip())
+    print("\n## Links\n")
+    for pid in dict.fromkeys(ids):
+        row = next((r for r in rows if r["id"] == pid), None)
+        if row is None:
+            continue
+        rel = target_rel(row)
+        tag = " (new file)" if rel in created else ""
+        print(f"- **{row['problem']}** — {row['url']}")
+        print(f"  - `{rel}`{tag}")
+    print("\nFolders/templates are ready. Log after solving: "
+          "`python3 tools/plan.py log <id> <1-5> <minutes>`")
+
+
 def cmd_log(args):
     if len(args) < 2:
         sys.exit("usage: plan.py log ID CONF [MINUTES]")
@@ -371,7 +494,7 @@ def cmd_status():
         print(f"sprint until {sprint_cfg()['end']} — 1 fresh daily + confidence-due revisions")
         start = sprint_cfg()["start"]
         planned = planned_slots(day)
-        done_new = sum(1 for r in rows if r["track"] == "dsa" and r["solved_on"]
+        done_new = sum(1 for r in rows if r["track"] in ("dsa", "cp") and r["solved_on"]
                        and start and r["solved_on"] >= start.isoformat())
         diff = done_new - planned
         verdict = f"{diff:+d} {'ahead' if diff >= 0 else 'behind'}"
@@ -515,6 +638,9 @@ def main():
     if cmd == "today":
         extra_fresh, extra_rev = parse_today_args(args)
         cmd_today(extra_fresh=extra_fresh, extra_rev=extra_rev)
+    elif cmd in ("prep", "ques", "today-ques", "today_ques"):
+        extra_fresh, extra_rev = parse_today_args(args)
+        cmd_prep(extra_fresh=extra_fresh, extra_rev=extra_rev)
     elif cmd == "log":
         cmd_log(args)
     elif cmd == "status":
