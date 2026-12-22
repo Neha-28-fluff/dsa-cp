@@ -93,7 +93,7 @@ def sprint_mode(day):
 FIELDS = [
     "id", "topic", "pattern", "track", "problem", "source", "url",
     "difficulty", "status", "confidence", "solved_on", "last_revised",
-    "next_revision", "time_min", "file",
+    "next_revision", "time_min", "file", "slot", "subtopic", "lc_id",
 ]
 
 # Topic -> folder under dsa/ (matches the existing layout)
@@ -172,8 +172,10 @@ def contest_week(day):
     return day.isocalendar()[1] % 2 == 0
 
 
-def pick(rows, track, n, status="todo"):
-    return [r for r in rows if r["track"] == track and r["status"] == status][:n]
+def pick(rows, track, n, status="todo", slot=None):
+    res = [r for r in rows if r["track"] == track and r["status"] == status
+           and (slot is None or (r.get("slot") or "weekday") == slot)]
+    return res[:n]
 
 
 def cmd_today(extra_fresh=0, extra_rev=0):
@@ -182,6 +184,9 @@ def cmd_today(extra_fresh=0, extra_rev=0):
     exam = exam_mode(day)
     sprint = sprint_mode(day)
     sprint_rest = False
+    weekday = day.weekday() < 5
+    sunday = day.weekday() == 6
+    study_day = not sunday   # Mon-Sat
     if exam:
         fresh_n, cp_n, rev_cap = DAY_PLAN_EXAM
     elif sprint:
@@ -190,12 +195,15 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         cp_todo = any(r["track"] == "cp" and r["status"] == "todo" for r in rows)
         if sprint_rest:
             fresh_n, cp_n, rev_cap = 0, 0, 0
-        elif day.weekday() == 6 and day >= CP_SUNDAY_START and cp_todo:
-            # Sunday = CP day: one CSES problem in the fresh slot, no DSA fresh.
-            fresh_n, cp_n, rev_cap = 0, 1, len(rows)
+        elif study_day:
+            # Mon-Sat: 2 fresh from current topic block + all confidence-due revisions.
+            fresh_n, cp_n, rev_cap = 2, 0, len(rows)
+        elif day >= CP_SUNDAY_START and cp_todo:
+            # Sunday = CP / rest / backlog (optional CP fresh).
+            fresh_n, cp_n, rev_cap = 0, 1, 0
         else:
-            # Daily: 1 fresh + every confidence-due revision.
-            fresh_n, cp_n, rev_cap = 1, 0, len(rows)
+            # Sunday off/CP-less: rest or backlog.
+            fresh_n, cp_n, rev_cap = 0, 0, 0
     else:
         fresh_n, cp_n, rev_cap = DAY_PLAN[day.weekday()]
     log = "python3 tools/plan.py log {id} <1-5> <minutes>"
@@ -207,8 +215,9 @@ def cmd_today(extra_fresh=0, extra_rev=0):
                   "1 problem + 1 revision, ~45 min. Habit, not volume.", ""]
     elif sprint:
         cfg = sprint_cfg()
-        lines += [f"**Sprint mode** (until {cfg['end']}) — 1 fresh daily + "
-                  "confidence-scheduled revisions. Stretch on request.", ""]
+        day_kind = "Mon-Sat: 2 new + confidence-due revisions" if study_day else "Sunday: CP / rest / backlog"
+        lines += [f"**Sprint mode** (until {cfg['end']}) — {day_kind}. "
+                  "Revision intervals unchanged; stretch on request.", ""]
         if cp_n:
             lines += ["**Sunday = CP day** — one CSES problem in the fresh slot.", ""]
 
@@ -219,16 +228,19 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         print("\n".join(lines))
         return
 
-    fresh = pick(rows, "dsa", fresh_n)
+    if sprint:
+        fresh = pick(rows, "dsa", fresh_n, slot="weekday")
+    else:
+        fresh = pick(rows, "dsa", fresh_n)
     cps = pick(rows, "cp", cp_n)
     due = [r for r in rows if is_due(r, day)]
-    if sprint:   # triage: shaky first, then oldest
+    if sprint:   # triage: shaky first, then oldest; confidence-due revisions run daily
         due.sort(key=lambda r: (int(r["confidence"] or 9), r["next_revision"]))
+        rev = due[:rev_cap]
     else:
         due.sort(key=lambda r: r["next_revision"])
-    rev = due[:rev_cap]
-    # Arrays/Binary Search fresh rows are parked as revision-slot new rows;
-    # serve one as Saturday's daily fresh question so the regular queue moves.
+        rev = due[:rev_cap]
+    # legacy deferred rows (if any remain)
     deferred = [r for r in rows if r["track"] == "dsa" and r["status"] == "deferred"]
     if sprint and day.weekday() == 5 and deferred and fresh_n:
         fresh = deferred[:fresh_n]
@@ -270,7 +282,10 @@ def cmd_today(extra_fresh=0, extra_rev=0):
             "",
         ]
     if not fresh and not cps and not sat_contest:
-        lines += ["_Queue empty — add the next block to tracker.csv._", ""]
+        if sprint and not weekday:
+            lines += ["_Weekend revision day — no new problem. Re-solve the due items below._", ""]
+        else:
+            lines += ["_Queue empty — add the next block to tracker.csv._", ""]
     for i, r in enumerate(fresh, 1):
         lines.append(
             f"{i}. [ ] **{r['problem']}** — {r['source']} · {r['difficulty']} · "
@@ -309,7 +324,14 @@ def cmd_today(extra_fresh=0, extra_rev=0):
                 if sprint else "## 2. Revision (re-solve from scratch, max 15 min)")
     lines += [rev_head, ""]
     if not rev:
-        lines += ["_Nothing due today — confidence intervals reschedule automatically._"]
+        if sprint and sunday:
+            nd = len(due)
+            if nd:
+                lines += [f"_Sunday = CP / rest / backlog. {nd} revision(s) didn't get done — optional catch-up: `plan.py today --revision {nd}`._"]
+            else:
+                lines += ["_Sunday = CP / rest / backlog — no mandatory work._"]
+        else:
+            lines += ["_Nothing due today — confidence intervals reschedule automatically._"]
     for r in rev:
         if r["status"] == "deferred":
             lines.append(
@@ -329,8 +351,11 @@ def cmd_today(extra_fresh=0, extra_rev=0):
     stretch_shown = False
     if sprint and (extra_fresh or extra_rev):
         chosen = {r["id"] for r in fresh} | {r["id"] for r in rev}
+        cur_slot = "weekday" if sprint else None
         more_fresh = [r for r in rows if r["track"] == "dsa"
-                      and r["status"] == "todo" and r["id"] not in chosen][:extra_fresh] if extra_fresh else []
+                      and r["status"] == "todo" and r["id"] not in chosen
+                      and (cur_slot is None or (r.get("slot") or "weekday") == cur_slot)
+                      ][:extra_fresh] if extra_fresh else []
         upcoming = [r for r in rows if r["status"] in ("done", "shaky")
                     and r["id"] not in chosen]
         upcoming.sort(key=lambda r: (r["next_revision"] or "9999-99-99",
@@ -357,7 +382,9 @@ def cmd_today(extra_fresh=0, extra_rev=0):
         if stretch_shown:
             lines.append("- Stretch list shown because you asked for extra fresh/revision items.")
         lines += [
-            "- Base daily: 1 fresh + all confidence-due revisions. No clock — finish the list.",
+            "- Mon–Sat: 2 new questions + all confidence-due revisions (shaky first, then oldest).",
+            "- Sunday: CP / rest / backlog. No mandatory DSA fresh or revision; use it to reset or catch up.",
+            "- Revision intervals are unchanged (c=1->1d, 2->3d, 3->7d, 4->14d, 5->30d; shaky 1->1d, 2->2d).",
             "- Stretch is opt-in: ask for extra fresh or revision questions.",
             "- A re-solve that needs notes is not a revision: log it c=2 and it comes back.",
             "- Log confidence immediately: 5 cold/optimal, 4 one bug, 3 hint,",
@@ -491,7 +518,7 @@ def cmd_status():
     if exam_mode(day):
         print(f"exam mode until {EXAM_FILE.read_text().strip()} — 1 fresh + 1 revision/day")
     elif sprint_mode(day):
-        print(f"sprint until {sprint_cfg()['end']} — 1 fresh daily + confidence-due revisions")
+        print(f"sprint until {sprint_cfg()['end']} — Mon-Sat 2 new + daily due revisions; Sun CP/rest/backlog")
         start = sprint_cfg()["start"]
         planned = planned_slots(day)
         done_new = sum(1 for r in rows if r["track"] in ("dsa", "cp") and r["solved_on"]

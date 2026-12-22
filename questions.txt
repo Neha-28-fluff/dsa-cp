@@ -1,0 +1,557 @@
+# Active plan — 0x3F topic-block schedule (5 months, 2 new per weekday)
+# 12 topics in 22 weeks (2026-12-21 -> 2027-05-21): 110 weekdays x 2 = 220 new DSA questions.
+# Kept: 17 done/shaky DSA + 12 CP => tracker = 249 rows. Weekend = revision-only + all due revisions.
+# Full 2,878-question catalog remains in catalog-full.txt / questions.csv (backlog).
+
+## Topic schedule
+
+| # | Topic | Weeks | Dates | New Q (2/day) | Subtopics | Full catalog |
+|---:|---|---:|---|---:|---:|---:|
+| 1 | Sliding Window & Two Pointers | 2 | 2026-12-21 → 2027-01-01 | 20 | 6 | 288 |
+| 2 | Binary Search | 2 | 2027-01-04 → 2027-01-15 | 20 | 4 | 130 |
+| 3 | Monotonic Stack | 1 | 2027-01-18 → 2027-01-22 | 10 | 4 | 58 |
+| 4 | Grid Graph (DFS/BFS) | 1 | 2027-01-25 → 2027-01-29 | 10 | 4 | 69 |
+| 5 | Bit Manipulation | 1 | 2027-02-01 → 2027-02-05 | 10 | 9 | 123 |
+| 6 | Graph Algorithms | 3 | 2027-02-08 → 2027-02-26 | 30 | 9 | 166 |
+| 7 | Dynamic Programming | 4 | 2027-03-01 → 2027-03-26 | 40 | 19 | 580 |
+| 8 | Data Structures | 3 | 2027-03-29 → 2027-04-16 | 30 | 13 | 496 |
+| 9 | Math | 1 | 2027-04-19 → 2027-04-23 | 10 | 7 | 221 |
+| 10 | Greedy & Thinking | 1 | 2027-04-26 → 2027-04-30 | 10 | 8 | 379 |
+| 11 | Linked List, Trees & Backtracking | 2 | 2027-05-03 → 2027-05-14 | 20 | 5 | 322 |
+| 12 | Strings | 1 | 2027-05-17 → 2027-05-21 | 10 | 9 | 46 |
+| | **Total** | **22** | **2026-12-21 → 2027-05-21** | **220** | **97** | **2,878** |
+
+
+## 1. Sliding Window & Two Pointers — 2 week(s): 2026-12-21 → 2027-01-01 · 20 new + 0 done
+
+
+### Fixed-Size Sliding Window — 4 new, 0 done
+
+- [NEW] Maximum Number of Vowels in a Substring of Given Length — https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/ · `lc-1456`
+- [NEW] Maximum Average Subarray I — https://leetcode.com/problems/maximum-average-subarray-i/ · `lc-643`
+- [NEW] Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold — https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/ · `lc-1343`
+- [NEW] K Radius Subarray Averages — https://leetcode.com/problems/k-radius-subarray-averages/ · `lc-2090`
+
+### Variable-Size Sliding Window — 4 new, 0 done
+
+- [NEW] Longest Substring Without Repeating Characters — https://leetcode.com/problems/longest-substring-without-repeating-characters/ · `lc-3`
+- [NEW] Maximum Length Substring With Two Occurrences — https://leetcode.com/problems/maximum-length-substring-with-two-occurrences/ · `lc-3090`
+- [NEW] Longest Subarray of 1's After Deleting One Element — https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/ · `lc-1493`
+- [NEW] Minimum Removals to Balance Array — https://leetcode.com/problems/minimum-removals-to-balance-array/ · `lc-3634`
+
+### Single-Sequence Two Pointers — 4 new, 0 done
+
+- [NEW] Reverse String — https://leetcode.com/problems/reverse-string/ · `lc-344`
+- [NEW] Reverse String Prefix — https://leetcode.com/problems/reverse-string-prefix/ · `lc-3794`
+- [NEW] Reverse Prefix of Word — https://leetcode.com/problems/reverse-prefix-of-word/ · `lc-2000`
+- [NEW] Flip Square Submatrix Vertically — https://leetcode.com/problems/flip-square-submatrix-vertically/ · `lc-3643`
+
+### Two-Sequence Two Pointers — 4 new, 0 done
+
+- [NEW] Adding Spaces to a String — https://leetcode.com/problems/adding-spaces-to-a-string/ · `lc-2109`
+- [NEW] Minimum Common Value — https://leetcode.com/problems/minimum-common-value/ · `lc-2540`
+- [NEW] Intersection of Two Arrays II — https://leetcode.com/problems/intersection-of-two-arrays-ii/ · `lc-350`
+- [NEW] Merge Sorted Array — https://leetcode.com/problems/merge-sorted-array/ · `lc-88`
+
+### Three Pointers — 1 new, 0 done
+
+- [NEW] Number of Arithmetic Triplets — https://leetcode.com/problems/number-of-arithmetic-triplets/ · `lc-2367`
+
+### Grouped Loops — 3 new, 0 done
+
+- [NEW] Max Consecutive Ones — https://leetcode.com/problems/max-consecutive-ones/ · `lc-485`
+- [NEW] Consecutive Characters — https://leetcode.com/problems/consecutive-characters/ · `lc-1446`
+- [NEW] Longer Contiguous Segments of Ones than Zeros — https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/ · `lc-1869`
+
+## 2. Binary Search — 2 week(s): 2027-01-04 → 2027-01-15 · 20 new + 0 done
+
+
+### Binary Search — 7 new, 0 done
+
+- [NEW] Find First and Last Position of Element in Sorted Array — https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/ · `lc-34`
+- [NEW] Search Insert Position — https://leetcode.com/problems/search-insert-position/ · `lc-35`
+- [NEW] Binary Search — https://leetcode.com/problems/binary-search/ · `lc-704`
+- [NEW] Find Smallest Letter Greater Than Target — https://leetcode.com/problems/find-smallest-letter-greater-than-target/ · `lc-744`
+- [NEW] Maximum Count of Positive Integer and Negative Integer — https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/ · `lc-2529`
+- [NEW] Compare Strings by Frequency of the Smallest Character — https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/ · `lc-1170`
+- [NEW] Successful Pairs of Spells and Potions — https://leetcode.com/problems/successful-pairs-of-spells-and-potions/ · `lc-2300`
+
+### Binary Search on Answer — 7 new, 0 done
+
+- [NEW] Find the Smallest Divisor Given a Threshold — https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/ · `lc-1283`
+- [NEW] Minimum Time to Complete Trips — https://leetcode.com/problems/minimum-time-to-complete-trips/ · `lc-2187`
+- [NEW] Capacity To Ship Packages Within D Days — https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/ · `lc-1011`
+- [NEW] Koko Eating Bananas — https://leetcode.com/problems/koko-eating-bananas/ · `lc-875`
+- [NEW] Minimum Initial Strength to Defeat All Monsters — https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/ · `lc-4008`
+- [NEW] Minimum K to Reduce Array Within Limit — https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/ · `lc-3824`
+- [NEW] Minimum Speed to Arrive on Time — https://leetcode.com/problems/minimum-speed-to-arrive-on-time/ · `lc-1870`
+
+### Other — 6 new, 0 done
+
+- [NEW] Sqrt(x) — https://leetcode.com/problems/sqrtx/ · `lc-69`
+- [NEW] First Bad Version — https://leetcode.com/problems/first-bad-version/ · `lc-278`
+- [NEW] Guess Number Higher or Lower — https://leetcode.com/problems/guess-number-higher-or-lower/ · `lc-374`
+- [NEW] Find Peak Element — https://leetcode.com/problems/find-peak-element/ · `lc-162`
+- [NEW] Find a Peak Element II — https://leetcode.com/problems/find-a-peak-element-ii/ · `lc-1901`
+- [NEW] Peak Index in a Mountain Array — https://leetcode.com/problems/peak-index-in-a-mountain-array/ · `lc-852`
+
+## 3. Monotonic Stack — 1 week(s): 2027-01-18 → 2027-01-22 · 10 new + 3 done
+
+
+### Monotonic Stack — 5 new, 2 done
+
+- [DONE c=3] Daily Temperatures — https://leetcode.com/problems/daily-temperatures/ · `stack-daily-temperatures`
+- [NEW] Final Prices With a Special Discount in a Shop — https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/ · `lc-1475`
+- [DONE c=2] Next Greater Element I — https://leetcode.com/problems/next-greater-element-i/ · `stack-next-greater-element-i`
+- [NEW] Next Greater Element II — https://leetcode.com/problems/next-greater-element-ii/ · `lc-503`
+- [NEW] Online Stock Span — https://leetcode.com/problems/online-stock-span/ · `lc-901`
+- [NEW] Maximum Binary Tree — https://leetcode.com/problems/maximum-binary-tree/ · `lc-654`
+- [NEW] Minimum Cost Tree From Leaf Values — https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/ · `lc-1130`
+
+### Histogram / Rectangle — 3 new, 1 done
+
+- [DONE c=2] Largest Rectangle in Histogram — https://leetcode.com/problems/largest-rectangle-in-histogram/ · `stack-largest-rectangle`
+- [NEW] Maximal Square — https://leetcode.com/problems/maximal-square/ · `lc-221`
+- [NEW] Count Submatrices With All Ones — https://leetcode.com/problems/count-submatrices-with-all-ones/ · `lc-1504`
+- [NEW] Count Square Submatrices with All Ones — https://leetcode.com/problems/count-square-submatrices-with-all-ones/ · `lc-1277`
+
+### Lexicographically Smallest Sequence — 2 new, 0 done
+
+- [NEW] Remove K Digits — https://leetcode.com/problems/remove-k-digits/ · `lc-402`
+- [NEW] Smallest Subsequence of Distinct Characters — https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/ · `lc-1081`
+
+## 4. Grid Graph (DFS/BFS) — 1 week(s): 2027-01-25 → 2027-01-29 · 10 new + 1 done
+
+
+### Grid DFS — 4 new, 0 done
+
+- [NEW] Number of Islands — https://leetcode.com/problems/number-of-islands/ · `lc-200`
+- [NEW] Max Area of Island — https://leetcode.com/problems/max-area-of-island/ · `lc-695`
+- [NEW] Count Islands With Total Value Divisible by K — https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/ · `lc-3619`
+- [NEW] Maximum Number of Fish in a Grid — https://leetcode.com/problems/maximum-number-of-fish-in-a-grid/ · `lc-2658`
+
+### Grid BFS — 3 new, 0 done
+
+- [NEW] Nearest Exit from Entrance in Maze — https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/ · `lc-1926`
+- [NEW] Shortest Path in Binary Matrix — https://leetcode.com/problems/shortest-path-in-binary-matrix/ · `lc-1091`
+- [NEW] As Far from Land as Possible — https://leetcode.com/problems/as-far-from-land-as-possible/ · `lc-1162`
+
+### Grid 0-1 BFS — 2 new, 0 done
+
+- [NEW] Find a Safe Walk Through a Grid — https://leetcode.com/problems/find-a-safe-walk-through-a-grid/ · `lc-3286`
+- [NEW] Minimum Sideway Jumps — https://leetcode.com/problems/minimum-sideway-jumps/ · `lc-1824`
+
+### Comprehensive Applications — 1 new, 1 done
+
+- [NEW] Minimum XOR Path in a Grid — https://leetcode.com/problems/minimum-xor-path-in-a-grid/ · `lc-3882`
+- [DONE c=3] Set Matrix Zeroes — https://leetcode.com/problems/set-matrix-zeroes/ · `arr-set-matrix-zeroes`
+
+## 5. Bit Manipulation — 1 week(s): 2027-02-01 → 2027-02-05 · 10 new + 0 done
+
+
+### Basics — 2 new, 0 done
+
+- [NEW] Smallest Number With All Set Bits — https://leetcode.com/problems/smallest-number-with-all-set-bits/ · `lc-3370`
+- [NEW] Count Monobit Integers — https://leetcode.com/problems/count-monobit-integers/ · `lc-3827`
+
+### XOR Properties — 2 new, 0 done
+
+- [NEW] XOR Operation in an Array — https://leetcode.com/problems/xor-operation-in-an-array/ · `lc-1486`
+- [NEW] Decode XORed Array — https://leetcode.com/problems/decode-xored-array/ · `lc-1720`
+
+### AND/OR Properties (incl. LogTrick) — 2 new, 0 done
+
+- [NEW] Check if Bitwise OR Has Trailing Zeros — https://leetcode.com/problems/check-if-bitwise-or-has-trailing-zeros/ · `lc-2980`
+- [NEW] Minimum Flips to Make a OR b Equal to c — https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/ · `lc-1318`
+
+### Bit Decomposition / Contribution — 1 new, 0 done
+
+- [NEW] Total Hamming Distance — https://leetcode.com/problems/total-hamming-distance/ · `lc-477`
+
+### Bit Construction / Trial Filling — 1 new, 0 done
+
+- [NEW] Maximum XOR of Two Numbers in an Array — https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/ · `lc-421`
+
+### Thinking Problems — 1 new, 0 done
+
+- [NEW] Apply Bitwise Operations to Make Strings Equal — https://leetcode.com/problems/apply-bitwise-operations-to-make-strings-equal/ · `lc-2546`
+
+### Other — 1 new, 0 done
+
+- [NEW] Single Number — https://leetcode.com/problems/single-number/ · `lc-136`
+
+## 6. Graph Algorithms — 3 week(s): 2027-02-08 → 2027-02-26 · 30 new + 0 done
+
+
+### Graph Traversal (DFS/BFS) — 12 new, 0 done
+
+- [NEW] Number of Provinces — https://leetcode.com/problems/number-of-provinces/ · `lc-547`
+- [NEW] Find if Path Exists in Graph — https://leetcode.com/problems/find-if-path-exists-in-graph/ · `lc-1971`
+- [NEW] All Paths From Source to Target — https://leetcode.com/problems/all-paths-from-source-to-target/ · `lc-797`
+- [NEW] Jump Game III — https://leetcode.com/problems/jump-game-iii/ · `lc-1306`
+- [NEW] Keys and Rooms — https://leetcode.com/problems/keys-and-rooms/ · `lc-841`
+- [NEW] Count Unreachable Pairs of Nodes in an Undirected Graph — https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/ · `lc-2316`
+- [NEW] Number of Operations to Make Network Connected — https://leetcode.com/problems/number-of-operations-to-make-network-connected/ · `lc-1319`
+- [NEW] Minimum Score of a Path Between Two Cities — https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/ · `lc-2492`
+- [NEW] Remove Methods From Project — https://leetcode.com/problems/remove-methods-from-project/ · `lc-3310`
+- [NEW] Count the Number of Complete Components — https://leetcode.com/problems/count-the-number-of-complete-components/ · `lc-2685`
+- [NEW] All Ancestors of a Node in a Directed Acyclic Graph — https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/ · `lc-2192`
+- [NEW] Maximize Amount After Two Days of Conversions — https://leetcode.com/problems/maximize-amount-after-two-days-of-conversions/ · `lc-3387`
+
+### Topological Sort (incl. Cycle Trees) — 8 new, 0 done
+
+- [NEW] Course Schedule II — https://leetcode.com/problems/course-schedule-ii/ · `lc-210`
+- [NEW] Find All Possible Recipes from Given Supplies — https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/ · `lc-2115`
+- [NEW] Minimum Height Trees — https://leetcode.com/problems/minimum-height-trees/ · `lc-310`
+- [NEW] Validate Binary Tree Nodes — https://leetcode.com/problems/validate-binary-tree-nodes/ · `lc-1361`
+- [NEW] Loud and Rich — https://leetcode.com/problems/loud-and-rich/ · `lc-851`
+- [NEW] Find Closest Node to Given Two Nodes — https://leetcode.com/problems/find-closest-node-to-given-two-nodes/ · `lc-2359`
+- [NEW] Redundant Connection — https://leetcode.com/problems/redundant-connection/ · `lc-684`
+- [NEW] Find the Duplicate Number — https://leetcode.com/problems/find-the-duplicate-number/ · `lc-287`
+
+### Shortest Paths (Dijkstra/Floyd) — 5 new, 0 done
+
+- [NEW] Network Delay Time — https://leetcode.com/problems/network-delay-time/ · `lc-743`
+- [NEW] Find Minimum Time to Reach Last Room I — https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/ · `lc-3341`
+- [NEW] Minimum Time to Visit Disappearing Nodes — https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/ · `lc-3112`
+- [NEW] Partition Array to Minimize XOR — https://leetcode.com/problems/partition-array-to-minimize-xor/ · `lc-3599`
+- [NEW] Course Schedule IV — https://leetcode.com/problems/course-schedule-iv/ · `lc-1462`
+
+### Bipartite Coloring — 2 new, 0 done
+
+- [NEW] Is Graph Bipartite? — https://leetcode.com/problems/is-graph-bipartite/ · `lc-785`
+- [NEW] Possible Bipartition — https://leetcode.com/problems/possible-bipartition/ · `lc-886`
+
+### Network Flow — 2 new, 0 done
+
+- [NEW] Maximum Compatibility Score Sum — https://leetcode.com/problems/maximum-compatibility-score-sum/ · `lc-1947`
+- [NEW] Minimum Time to Break Locks I — https://leetcode.com/problems/minimum-time-to-break-locks-i/ · `lc-3376`
+
+### Other — 1 new, 0 done
+
+- [NEW] Flower Planting With No Adjacent — https://leetcode.com/problems/flower-planting-with-no-adjacent/ · `lc-1042`
+
+## 7. Dynamic Programming — 4 week(s): 2027-03-01 → 2027-03-26 · 40 new + 3 done
+
+
+### DP Basics — 3 new, 1 done
+
+- [NEW] Climbing Stairs — https://leetcode.com/problems/climbing-stairs/ · `lc-70`
+- [NEW] Min Cost Climbing Stairs — https://leetcode.com/problems/min-cost-climbing-stairs/ · `lc-746`
+- [NEW] Climbing Stairs II — https://leetcode.com/problems/climbing-stairs-ii/ · `lc-3693`
+- [DONE c=4] Maximum Subarray — https://leetcode.com/problems/maximum-subarray/ · `arr-maximum-subarray`
+
+### Grid DP — 3 new, 0 done
+
+- [NEW] Minimum Path Sum — https://leetcode.com/problems/minimum-path-sum/ · `lc-64`
+- [NEW] Unique Paths — https://leetcode.com/problems/unique-paths/ · `lc-62`
+- [NEW] Unique Paths II — https://leetcode.com/problems/unique-paths-ii/ · `lc-63`
+
+### Knapsack (0-1/Complete/Bounded/Grouped/Tree) — 3 new, 0 done
+
+- [NEW] Partition Equal Subset Sum — https://leetcode.com/problems/partition-equal-subset-sum/ · `lc-416`
+- [NEW] Target Sum — https://leetcode.com/problems/target-sum/ · `lc-494`
+- [NEW] Length of the Longest Subsequence That Sums to Target — https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/ · `lc-2915`
+
+### Classic Linear DP (LCS/LIS) — 3 new, 0 done
+
+- [NEW] Longest Common Subsequence — https://leetcode.com/problems/longest-common-subsequence/ · `lc-1143`
+- [NEW] Delete Operation for Two Strings — https://leetcode.com/problems/delete-operation-for-two-strings/ · `lc-583`
+- [NEW] Minimum ASCII Delete Sum for Two Strings — https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/ · `lc-712`
+
+### Partition DP — 3 new, 0 done
+
+- [NEW] Check if There is a Valid Partition For The Array — https://leetcode.com/problems/check-if-there-is-a-valid-partition-for-the-array/ · `lc-2369`
+- [NEW] Word Break — https://leetcode.com/problems/word-break/ · `lc-139`
+- [NEW] Extra Characters in a String — https://leetcode.com/problems/extra-characters-in-a-string/ · `lc-2707`
+
+### State-Machine DP (Stocks etc.) — 3 new, 1 done
+
+- [DONE c=4] Best Time to Buy and Sell Stock — https://leetcode.com/problems/best-time-to-buy-and-sell-stock/ · `arr-best-time-stock`
+- [NEW] Best Time to Buy and Sell Stock II — https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/ · `lc-122`
+- [NEW] Best Time to Buy and Sell Stock V — https://leetcode.com/problems/best-time-to-buy-and-sell-stock-v/ · `lc-3573`
+- [NEW] Best Time to Buy and Sell Stock with Cooldown — https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/ · `lc-309`
+
+### Other Linear DP — 3 new, 0 done
+
+- [NEW] Taking Maximum Energy From the Mystic Dungeon — https://leetcode.com/problems/taking-maximum-energy-from-the-mystic-dungeon/ · `lc-3147`
+- [NEW] Minimum Number of Coins for Fruits — https://leetcode.com/problems/minimum-number-of-coins-for-fruits/ · `lc-2944`
+- [NEW] Minimum Cost For Tickets — https://leetcode.com/problems/minimum-cost-for-tickets/ · `lc-983`
+
+### Interval DP — 3 new, 0 done
+
+- [NEW] Longest Palindromic Subsequence — https://leetcode.com/problems/longest-palindromic-subsequence/ · `lc-516`
+- [NEW] Longest Palindromic Substring — https://leetcode.com/problems/longest-palindromic-substring/ · `lc-5`
+- [NEW] Palindromic Substrings — https://leetcode.com/problems/palindromic-substrings/ · `lc-647`
+
+### Bitmask DP — 3 new, 0 done
+
+- [NEW] Beautiful Arrangement — https://leetcode.com/problems/beautiful-arrangement/ · `lc-526`
+- [NEW] Maximum Product of the Length of Two Palindromic Subsequences — https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-subsequences/ · `lc-2002`
+- [NEW] Count Number of Maximum Bitwise-OR Subsets — https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/ · `lc-2044`
+
+### Digit DP — 2 new, 0 done
+
+- [NEW] Prime Number of Set Bits in Binary Representation — https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/ · `lc-762`
+- [NEW] Count Largest Group — https://leetcode.com/problems/count-largest-group/ · `lc-1399`
+
+### DP Optimizations — 2 new, 0 done
+
+- [NEW] Number of People Aware of a Secret — https://leetcode.com/problems/number-of-people-aware-of-a-secret/ · `lc-2327`
+- [NEW] Stone Game II — https://leetcode.com/problems/stone-game-ii/ · `lc-1140`
+
+### Tree DP — 2 new, 0 done
+
+- [NEW] Diameter of Binary Tree — https://leetcode.com/problems/diameter-of-binary-tree/ · `lc-543`
+- [NEW] Longest Univalue Path — https://leetcode.com/problems/longest-univalue-path/ · `lc-687`
+
+### Game DP — 2 new, 0 done
+
+- [NEW] Divisor Game — https://leetcode.com/problems/divisor-game/ · `lc-1025`
+- [NEW] Predict the Winner — https://leetcode.com/problems/predict-the-winner/ · `lc-486`
+
+### Probability & Expected-Value DP — 1 new, 0 done
+
+- [NEW] Knight Probability in Chessboard — https://leetcode.com/problems/knight-probability-in-chessboard/ · `lc-688`
+
+### Special: Prefix-Suffix Decomposition — 2 new, 1 done
+
+- [NEW] Find Pivot Index — https://leetcode.com/problems/find-pivot-index/ · `lc-724`
+- [NEW] Find the Middle Index in Array — https://leetcode.com/problems/find-the-middle-index-in-array/ · `lc-1991`
+- [DONE c=4] Product of Array Except Self — https://leetcode.com/problems/product-of-array-except-self/ · `arr-product-except-self`
+
+### Other — 2 new, 0 done
+
+- [NEW] Sort Integers by The Power Value — https://leetcode.com/problems/sort-integers-by-the-power-value/ · `lc-1387`
+- [NEW] Integer Replacement — https://leetcode.com/problems/integer-replacement/ · `lc-397`
+
+## 8. Data Structures — 3 week(s): 2027-03-29 → 2027-04-16 · 30 new + 6 done
+
+
+### Enumeration Tricks (Fix-Right / Fix-Middle / Diagonals) — 3 new, 2 done
+
+- [DONE c=4] Two Sum — https://leetcode.com/problems/two-sum/ · `arr-two-sum`
+- [NEW] Number of Good Pairs — https://leetcode.com/problems/number-of-good-pairs/ · `lc-1512`
+- [NEW] Largest Positive Integer That Exists With Its Negative — https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/ · `lc-2441`
+- [NEW] Maximum Product Pair With Target Sum — https://leetcode.com/problems/maximum-product-pair-with-target-sum/ · `lc-4074`
+- [DONE c=3] Longest Consecutive Sequence — https://leetcode.com/problems/longest-consecutive-sequence/ · `hash-longest-consecutive`
+
+### Prefix Sum — 3 new, 1 done
+
+- [NEW] Range Sum Query - Immutable — https://leetcode.com/problems/range-sum-query-immutable/ · `lc-303`
+- [NEW] Sum of Variable Length Subarrays — https://leetcode.com/problems/sum-of-variable-length-subarrays/ · `lc-3427`
+- [NEW] Count Vowel Strings in Ranges — https://leetcode.com/problems/count-vowel-strings-in-ranges/ · `lc-2559`
+- [DONE c=3] Subarray Sum Equals K — https://leetcode.com/problems/subarray-sum-equals-k/ · `hash-subarray-sum-k`
+
+### Difference Array — 3 new, 0 done
+
+- [NEW] Points That Intersect With Cars — https://leetcode.com/problems/points-that-intersect-with-cars/ · `lc-2848`
+- [NEW] Check if All the Integers in a Range Are Covered — https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/ · `lc-1893`
+- [NEW] Maximum Population Year — https://leetcode.com/problems/maximum-population-year/ · `lc-1854`
+
+### Stack — 3 new, 2 done
+
+- [NEW] Build an Array With Stack Operations — https://leetcode.com/problems/build-an-array-with-stack-operations/ · `lc-1441`
+- [NEW] Baseball Game — https://leetcode.com/problems/baseball-game/ · `lc-682`
+- [NEW] Removing Stars From a String — https://leetcode.com/problems/removing-stars-from-a-string/ · `lc-2390`
+- [DONE c=4] Min Stack — https://leetcode.com/problems/min-stack/ · `stack-min-stack`
+- [DONE c=4] Valid Parentheses — https://leetcode.com/problems/valid-parentheses/ · `stack-valid-parentheses`
+
+### Queue (incl. Monotonic Deque) — 3 new, 1 done
+
+- [NEW] Number of Recent Calls — https://leetcode.com/problems/number-of-recent-calls/ · `lc-933`
+- [NEW] Design Ride Sharing System — https://leetcode.com/problems/design-ride-sharing-system/ · `lc-3829`
+- [NEW] Reveal Cards In Increasing Order — https://leetcode.com/problems/reveal-cards-in-increasing-order/ · `lc-950`
+- [DONE c=1] Sliding Window Maximum — https://leetcode.com/problems/sliding-window-maximum/ · `stack-sliding-window-max`
+
+### Heap / Priority Queue — 3 new, 0 done
+
+- [NEW] Last Stone Weight — https://leetcode.com/problems/last-stone-weight/ · `lc-1046`
+- [NEW] Final Array State After K Multiplication Operations I — https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-i/ · `lc-3264`
+- [NEW] Take Gifts From the Richest Pile — https://leetcode.com/problems/take-gifts-from-the-richest-pile/ · `lc-2558`
+
+### Trie — 3 new, 0 done
+
+- [NEW] Implement Trie (Prefix Tree) — https://leetcode.com/problems/implement-trie-prefix-tree/ · `lc-208`
+- [NEW] Partition String  — https://leetcode.com/problems/partition-string/ · `lc-3597`
+- [NEW] Find the Length of the Longest Common Prefix — https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/ · `lc-3043`
+
+### Union-Find (DSU) — 3 new, 0 done
+
+- [NEW] Properties Graph — https://leetcode.com/problems/properties-graph/ · `lc-3493`
+- [NEW] Satisfiability of Equality Equations — https://leetcode.com/problems/satisfiability-of-equality-equations/ · `lc-990`
+- [NEW] Path Existence Queries in a Graph I — https://leetcode.com/problems/path-existence-queries-in-a-graph-i/ · `lc-3532`
+
+### Fenwick Tree & Segment Tree (incl. Sparse Table) — 3 new, 0 done
+
+- [NEW] Range Sum Query - Mutable — https://leetcode.com/problems/range-sum-query-mutable/ · `lc-307`
+- [NEW] Queries on a Permutation With Key — https://leetcode.com/problems/queries-on-a-permutation-with-key/ · `lc-1409`
+- [NEW] Count Number of Rectangles Containing Each Point — https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/ · `lc-2250`
+
+### Special: Offline Algorithms — 1 new, 0 done
+
+- [NEW] Query Kth Smallest Trimmed Number — https://leetcode.com/problems/query-kth-smallest-trimmed-number/ · `lc-2343`
+
+### Programming Drills — 2 new, 0 done
+
+- [NEW] Roman to Integer — https://leetcode.com/problems/roman-to-integer/ · `lc-13`
+- [NEW] Integer to Roman — https://leetcode.com/problems/integer-to-roman/ · `lc-12`
+
+## 9. Math — 1 week(s): 2027-04-19 → 2027-04-23 · 10 new + 2 done
+
+
+### Number Theory — 2 new, 0 done
+
+- [NEW] Maximum Prime Difference — https://leetcode.com/problems/maximum-prime-difference/ · `lc-3115`
+- [NEW] Prime In Diagonal — https://leetcode.com/problems/prime-in-diagonal/ · `lc-2614`
+
+### Combinatorics — 2 new, 0 done
+
+- [NEW] Number of Ways to Split a String — https://leetcode.com/problems/number-of-ways-to-split-a-string/ · `lc-1573`
+- [NEW] Ways to Split Array Into Good Subarrays — https://leetcode.com/problems/ways-to-split-array-into-good-subarrays/ · `lc-2750`
+
+### Probability & Expectation — 1 new, 0 done
+
+- [NEW] Airplane Seat Assignment Probability — https://leetcode.com/problems/airplane-seat-assignment-probability/ · `lc-1227`
+
+### Game Theory — 2 new, 0 done
+
+- [NEW] Nim Game — https://leetcode.com/problems/nim-game/ · `lc-292`
+- [NEW] Vowels Game in a String — https://leetcode.com/problems/vowels-game-in-a-string/ · `lc-3227`
+
+### Computational Geometry — 1 new, 0 done
+
+- [NEW] Check If It Is a Straight Line — https://leetcode.com/problems/check-if-it-is-a-straight-line/ · `lc-1232`
+
+### Randomized Algorithms — 1 new, 0 done
+
+- [NEW] Random Pick Index — https://leetcode.com/problems/random-pick-index/ · `lc-398`
+
+### Miscellaneous — 1 new, 2 done
+
+- [NEW] Palindrome Number — https://leetcode.com/problems/palindrome-number/ · `lc-9`
+- [DONE c=3] Majority Element II — https://leetcode.com/problems/majority-element-ii/ · `arr-majority-ii`
+- [DONE c=3] Next Permutation — https://leetcode.com/problems/next-permutation/ · `arr-next-permutation`
+
+## 10. Greedy & Thinking — 1 week(s): 2027-04-26 → 2027-04-30 · 10 new + 1 done
+
+
+### Greedy Strategies — 2 new, 0 done
+
+- [NEW] Apple Redistribution into Boxes — https://leetcode.com/problems/apple-redistribution-into-boxes/ · `lc-3074`
+- [NEW] Minimum Deletions for At Most K Distinct Characters — https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/ · `lc-3545`
+
+### Interval Greedy — 2 new, 0 done
+
+- [NEW] Jump Game II — https://leetcode.com/problems/jump-game-ii/ · `lc-45`
+- [NEW] Video Stitching — https://leetcode.com/problems/video-stitching/ · `lc-1024`
+
+### String Greedy — 1 new, 0 done
+
+- [NEW] Maximum 69 Number — https://leetcode.com/problems/maximum-69-number/ · `lc-1323`
+
+### Math Greedy — 1 new, 0 done
+
+- [NEW] Minimum Sum of Four Digit Number After Splitting Digits — https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/ · `lc-2160`
+
+### Thinking / Brainteasers — 1 new, 1 done
+
+- [NEW] Construct the Longest New String — https://leetcode.com/problems/construct-the-longest-new-string/ · `lc-2745`
+- [DONE c=3] Group Anagrams — https://leetcode.com/problems/group-anagrams/ · `hash-group-anagrams`
+
+### Construction Problems — 1 new, 0 done
+
+- [NEW] Find N Unique Integers Sum up to Zero — https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/ · `lc-1304`
+
+### Interactive Problems — 1 new, 0 done
+
+- [NEW] Find Positive Integer Solution for a Given Equation — https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/ · `lc-1237`
+
+### Other — 1 new, 0 done
+
+- [NEW] Furthest Point From Origin — https://leetcode.com/problems/furthest-point-from-origin/ · `lc-2833`
+
+## 11. Linked List, Trees & Backtracking — 2 week(s): 2027-05-03 → 2027-05-14 · 20 new + 1 done
+
+
+### Linked List — 4 new, 0 done
+
+- [NEW] Convert Binary Number in a Linked List to Integer — https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/ · `lc-1290`
+- [NEW] Find the Minimum and Maximum Number of Nodes Between Critical Points — https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/ · `lc-2058`
+- [NEW] Merge Nodes in Between Zeros — https://leetcode.com/problems/merge-nodes-in-between-zeros/ · `lc-2181`
+- [NEW] Split Linked List in Parts — https://leetcode.com/problems/split-linked-list-in-parts/ · `lc-725`
+
+### Binary Tree — 4 new, 0 done
+
+- [NEW] Binary Tree Preorder Traversal — https://leetcode.com/problems/binary-tree-preorder-traversal/ · `lc-144`
+- [NEW] Binary Tree Inorder Traversal — https://leetcode.com/problems/binary-tree-inorder-traversal/ · `lc-94`
+- [NEW] Binary Tree Postorder Traversal — https://leetcode.com/problems/binary-tree-postorder-traversal/ · `lc-145`
+- [NEW] Leaf-Similar Trees — https://leetcode.com/problems/leaf-similar-trees/ · `lc-872`
+
+### General Tree — 4 new, 0 done
+
+- [NEW] Reachable Nodes With Restrictions — https://leetcode.com/problems/reachable-nodes-with-restrictions/ · `lc-2368`
+- [NEW] Reorder Routes to Make All Paths Lead to the City Zero — https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/ · `lc-1466`
+- [NEW] Weighted Sum of a Tree — https://leetcode.com/problems/weighted-sum-of-a-tree/ · `lc-4015`
+- [NEW] Time Needed to Inform All Employees — https://leetcode.com/problems/time-needed-to-inform-all-employees/ · `lc-1376`
+
+### Backtracking — 4 new, 0 done
+
+- [NEW] Subsets — https://leetcode.com/problems/subsets/ · `lc-78`
+- [NEW] Letter Case Permutation — https://leetcode.com/problems/letter-case-permutation/ · `lc-784`
+- [NEW] Valid Binary Strings With Cost Limit — https://leetcode.com/problems/valid-binary-strings-with-cost-limit/ · `lc-3955`
+- [NEW] Partition Array into Two Equal Product Subsets — https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/ · `lc-3566`
+
+### Other Recursion / Divide & Conquer — 4 new, 1 done
+
+- [NEW] Fill a Special Grid — https://leetcode.com/problems/fill-a-special-grid/ · `lc-3537`
+- [NEW] Decoded String at Index — https://leetcode.com/problems/decoded-string-at-index/ · `lc-880`
+- [NEW] Kth Largest Element in an Array — https://leetcode.com/problems/kth-largest-element-in-an-array/ · `lc-215`
+- [NEW] Sort an Array — https://leetcode.com/problems/sort-an-array/ · `lc-912`
+- [DONE c=3] Merge Sort + Quick Sort (implement) — https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet · `sort-merge-quick`
+
+## 12. Strings — 1 week(s): 2027-05-17 → 2027-05-21 · 10 new + 0 done
+
+
+### KMP (Prefix Function) — 3 new, 0 done
+
+- [NEW] Find the Index of the First Occurrence in a String — https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/ · `lc-28`
+- [NEW] Rotate String — https://leetcode.com/problems/rotate-string/ · `lc-796`
+- [NEW] Form Array by Concatenating Subarrays of Another Array — https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/ · `lc-1764`
+
+### Manacher (Palindromes) — 1 new, 0 done
+
+- [NEW] Longest Almost-Palindromic Substring — https://leetcode.com/problems/longest-almost-palindromic-substring/ · `lc-3844`
+
+### String Hashing — 2 new, 0 done
+
+- [NEW] Repeated DNA Sequences — https://leetcode.com/problems/repeated-dna-sequences/ · `lc-187`
+- [NEW] Lexicographically Smallest String After Reverse — https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/ · `lc-3722`
+
+### Aho-Corasick Automaton — 2 new, 0 done
+
+- [NEW] Number of Strings That Appear as Substrings in Word — https://leetcode.com/problems/number-of-strings-that-appear-as-substrings-in-word/ · `lc-1967`
+- [NEW] String Matching in an Array — https://leetcode.com/problems/string-matching-in-an-array/ · `lc-1408`
+
+### Suffix Array / Suffix Automaton — 1 new, 0 done
+
+- [NEW] Shortest Uncommon Substring in an Array — https://leetcode.com/problems/shortest-uncommon-substring-in-an-array/ · `lc-3076`
+
+### Subsequence Automaton — 1 new, 0 done
+
+- [NEW] Number of Matching Subsequences — https://leetcode.com/problems/number-of-matching-subsequences/ · `lc-792`
+
+## CP (optional — Sunday fresh)
+
+- [DONE c=3] Distinct Numbers — https://cses.fi/problemset/task/1621 · `cses-1621`
+- [TODO] Ferris Wheel — https://cses.fi/problemset/task/1090 · `cses-1090`
+- [TODO] Apartments — https://cses.fi/problemset/task/1084 · `cses-1084`
+- [TODO] Sum of Two Values — https://cses.fi/problemset/task/1640 · `cses-1640`
+- [TODO] Factory Machines — https://cses.fi/problemset/task/1620 · `cses-1620`
+- [TODO] Stick Lengths — https://cses.fi/problemset/task/1074 · `cses-1074`
+- [TODO] Maximum Subarray Sum — https://cses.fi/problemset/task/1643 · `cses-1643`
+- [TODO] Array Division — https://cses.fi/problemset/task/1085 · `cses-1085`
+- [TODO] Nearest Smaller Values — https://cses.fi/problemset/task/1645 · `cses-1645`
+- [TODO] Subarray Sums I — https://cses.fi/problemset/task/1660 · `cses-1660`
+- [TODO] Subarray Sums II — https://cses.fi/problemset/task/1661 · `cses-1661`
+- [TODO] Movie Festival — https://cses.fi/problemset/task/1629 · `cses-1629`

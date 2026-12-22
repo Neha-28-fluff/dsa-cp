@@ -1,244 +1,95 @@
-# Goal — 15 DSA topics in 4 months (Dec 2026 → Mar 2027)
+# Goal — topic-block plan, 2 new per weekday (5 months)
 
-**Revised 2026-12-04 (v3); updated 2026-12-16.** Hard deadline **31 Mar 2027**.
-Base daily: 1 fresh + all confidence-due revisions. Stretch is opt-in.
-CP optional. Start **Fri 2026-12-04** (kickoff day); **Sun 2026-12-06 off**.
-Source: [Striver A2Z](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet),
-topics 2–15 only.
+**Revised 2026-12-21 (v6).** B mapping foundation slice, now scheduled by topic blocks.
+Deadline window: **2026-12-21 → 2027-05-21** = **22 weeks / 110 weekdays**.
+**Mon–Sat: 2 new questions + confidence-due revisions**; **Sunday: CP / rest / backlog**.
+At 2/day × 6 study days/week, 220 new DSA questions need 110 study days
+→ finish **Tue 2027-04-27**, leaving ~3.5 weeks (to 2027-05-21) for buffer,
+backlog, and extra revision.
 
-Status: `[ ] todo`  `[~] in progress`  `[x] mastered`
+- **Active tracker:** **249 rows** = **220 new DSA + 17 kept done/shaky DSA + 12 CP**.
+- **Backlog:** full 0x3F catalog **2,878 unique questions** remains in
+  `catalog-full.txt` and `questions.csv` (`active` flag).
+- **Revision schema unchanged:** `1→1d, 2→3d, 3→7d, 4→14d, 5→30d`; shaky
+  `1→1d, 2→2d`. `log` reschedules exactly as before.
+- **Revisions run daily Mon–Sat** using the confidence intervals (shaky first,
+  then oldest). **Sunday** is CP / rest / backlog (no mandatory DSA fresh or revision).
 
-## What is in scope
+## Topic schedule (22 weeks)
 
-| # | Topic | Mode | Problems |
-|---|---|---|---|
-| 1 | Arrays | **revision only** | 9 (6 solved/shaky; 3 new in revision slots) |
-| 2 | Hashing | revise | 3 |
-| 3 | Sorting | revise | 1 session (merge + quick, no LC) |
-| 4 | Binary Search | **revision only** | 7 new in revision slots |
-| 5 | Stacks & Queues | **new** | 8 (2 already solved) |
-| 6 | Strings (basic/medium) | revise | 4 |
-| 7 | Recursion | revise | 4 |
-| 8 | Linked List | revise | 6 |
-| 9 | Bit Manipulation | revise | 4 |
-| 10 | Sliding Window / 2 Pointers | revise | 6 (5 window + 1 two-pointer) |
-| 11 | Binary Trees | **new** | 7 |
-| 12 | BST | **new** | 4 |
-| 13 | Heaps | **new** | 4 |
-| 14 | Graphs | **new** | 10 |
-| 15 | Greedy | **new** | 4 |
+| # | Topic | Weeks | Dates | New Q (2/day) | Subtopics | Full catalog |
+|---:|---|---:|---|---:|---:|---:|
+| 1 | Sliding Window & Two Pointers | 2 | 2026-12-21 → 2027-01-01 | 20 | 6 | 288 |
+| 2 | Binary Search | 2 | 2027-01-04 → 2027-01-15 | 20 | 4 | 130 |
+| 3 | Monotonic Stack | 1 | 2027-01-18 → 2027-01-22 | 10 | 4 | 58 |
+| 4 | Grid Graph (DFS/BFS) | 1 | 2027-01-25 → 2027-01-29 | 10 | 4 | 69 |
+| 5 | Bit Manipulation | 1 | 2027-02-01 → 2027-02-05 | 10 | 9 | 123 |
+| 6 | Graph Algorithms | 3 | 2027-02-08 → 2027-02-26 | 30 | 9 | 166 |
+| 7 | Dynamic Programming | 4 | 2027-03-01 → 2027-03-26 | 40 | 19 | 580 |
+| 8 | Data Structures | 3 | 2027-03-29 → 2027-04-16 | 30 | 13 | 496 |
+| 9 | Math | 1 | 2027-04-19 → 2027-04-23 | 10 | 7 | 221 |
+| 10 | Greedy & Thinking | 1 | 2027-04-26 → 2027-04-30 | 10 | 8 | 379 |
+| 11 | Linked List, Trees & Backtracking | 2 | 2027-05-03 → 2027-05-14 | 20 | 5 | 322 |
+| 12 | Strings | 1 | 2027-05-17 → 2027-05-21 | 10 | 9 | 46 |
+| | **Total** | **22** | **2026-12-21 → 2027-05-21** | **220** | **97** | **2,878** |
 
-**81 rows in `tracker.csv`** = 73 active fresh + 10 revision-slot new (Arrays/Binary Search) + 4 revision-only. Plus **3 mocks**.
-Row order = serving order. Arrays and Binary Search unsolved rows are `status=deferred` as of 2026-12-15: they stay out of the daily fresh queue, and one is served as the **new question in a Saturday revision slot** alongside a due re-solve.
+**Bigger topics get more time:** DP 4 weeks / 40 Q; Graph 3 weeks / 30 Q;
+Data Structures 3 weeks / 30 Q; Sliding Window, Binary Search and
+Linked List/Trees/Backtracking 2 weeks / 20 Q. Smaller topics are 1 week / 10 Q
+so the whole plan still fits the 5-month (~22-week) window.
+If you want **every** topic to get at least 2 weeks plus extra for DP/Graph,
+that is **27 weeks (~6.3 months, ending ~2027-06-28)** — say the word and I'll
+stretch the calendar; right now it is fitted to 2027-05-21.
 
-**Out of scope until April:** DP, Tries, Strings (advanced), Maths/sieve,
-segment trees/Fenwick, Mo's, CHT, DP optimisations. No exceptions.
+## Selection rule for the 220
 
-## The capacity arithmetic
+- Per topic, questions are spread round-robin across its subtopics, in 0x3F order.
+- Filters: **non-Premium**, **Easy/Medium**, **rating ≤ 1800**, no duplicate slug.
+- Kept old done/shaky questions remain untouched (metadata preserved).
+- Full per-subtopic active counts: `catalog-counts.md`; active list with links:
+  `questions.txt`; full backlog: `catalog-full.txt` / `questions.csv`.
 
-```
-Dec 4 → Mar 31              118 days
-− 17 Saturdays (revision)   101 fresh slots
-                            77 problems + 24 float days
-```
+## Daily rhythm
 
-3 of the 17 Saturdays are mocks — they replace revision, not fresh slots.
-So **77 fresh problems in 101 slots = 24 float days (≈24%)**. The 2026-12-14
-change (Friday now fresh) created most of that room. **Weekend surplus is still
-the release valve**: every extra hour on Sat/Sun is +1 slot, 1:1. A 3 h weekend
-day ≈ +2 problems. The weekday cap is still a hard 60 min.
-
-## Daily rhythm: revision is batched, not interleaved
-
-Revision runs **daily** using the confidence intervals, alongside 1 fresh
-problem. There is no hard time cap on the base list: finish 1 fresh + all due
-revisions. Extra work is **opt-in stretch** (`plan.py today --fresh N` or
-`--revision N`).
-
-| Day | Base | Stretch (on request) |
-|---|---|---|
-| **Mon–Sun** | 1 fresh + all confidence-due revisions | extra fresh and/or extra revision items |
-| **Sat** | 1 fresh (deferred Arrays/BS row if available) + due revisions | extra fresh/revision |
-
-### Stretch rule
-
-1. **Base first.** Due revisions + 1 fresh problem, in that order.
-2. **Stretch is only when asked.** Extra fresh or revision questions are added
-   via `--fresh N` / `--revision N`; they never appear by default.
-3. **Log everything normally** — `plan.py log <id> <conf> <min>` after each
-   problem. The queue just moves on; no special accounting.
-4. **Surplus buys float, not scope.** It pulls the queue forward (so an ugly
-   week costs nothing) and moves the finish date earlier. It does *not* unlock
-   DP/Tries/advanced-strings — those start in April regardless.
-5. If you finish early, the "extra" is **revision depth** and mocks — not new
-   topics.
-
-### The 55-minute fresh block
-
-| Minutes | What |
+| Day | Base |
 |---|---|
-| 0–5 | Write the approach in comments (pattern, complexity, edge cases) |
-| 5–30 | Attempt cold. No editorial, no notes, no AI |
-| 30–50 | If stuck: one hint, then the idea. Re-implement from the idea — do not paste |
-| 50–55 | `MY INSIGHT` + `REMEMBER` in the file |
+| **Mon–Sat** | **2 fresh questions** from the current topic block + **all confidence-due revisions** |
+| **Sun** | **CP / rest / backlog** — 1 CSES/CP fresh if available; otherwise rest or clear missed revisions/backlog |
+| **Stretch** | opt-in only: `--fresh N` / `--revision N` / `--stretch` |
 
-Kickoff day of a new topic: **15 min pattern study + 1 easy problem** inside the
-same 55 min. If unsolved at 30 min, read the editorial and log **c=2**; the next
-day's fresh slot is the same problem re-implemented cold. That is how c=2
-becomes c=4.
+## Thinking-first rules
 
-## Blocks and dates
-
-Order is dependency-driven, not A2Z-order: arrays/BS/hashing first (they are
-prerequisites for two pointers, sliding window, monotonic stack), structures
-next, graphs last.
-
-| Block | Dates | Topics | Problems | Days | Fresh slots | Float |
-|---|---|---|---|---|---|---|
-| **A — Revision sweep** | Dec 4 → Jan 3 | Arrays, Hashing, Sorting, BS | 18 | 26 | 21 | +3 |
-| **B — Structures** | Jan 4 → Feb 14 | Stacks, Strings, Recursion, LL, Bit, SW | 30 | 36 | 30 | 0 |
-| **C — Trees & heaps** | Feb 15 → Mar 7 | Trees, BST, Heaps | 15 | 18 | 15 | 0 |
-| **D — Graphs + greedy** | Mar 8 → Mar 31 | Graphs, Greedy | 14 | 21 | 18 | +4 |
-
-Float is front-loaded (block A) and back-loaded (block D). A's spare days are
-diagnostic; D's are the graph-overrun insurance.
-
-### Milestones
-
-| Date | Checkpoint | Pass condition |
-|---|---|---|
-| **Sun 2027-01-03** | M1 — revision sweep | 4 revision topics scored; `patterns.md` updated; each topic `solid` or given 1 extra canonical |
-| **Sun 2027-01-31** | M2 — structures | Stacks ≥ 5/6, LL ≥ 4/5, SW ≥ 4/5 fresh at c ≥ 3 |
-| **Sun 2027-03-07** | M3 — trees | Trees ≥ 5/7, BST ≥ 3/4, Heaps ≥ 3/4 at c ≥ 3 |
-| **Wed 2027-03-24** | M4 — graphs | ≥ 8/10 graphs at c ≥ 3; 2 mocks done |
-| **Wed 2027-03-31** | Final | all 15 topics `learning`+; 3 mocks; weak-pattern list for April |
-
-A missed milestone is information: use the block's float, never extend the day.
-
-## Definition of done per topic
-
-`solid` = **two different problems** of that topic solved cold, ≤ 35 min, correct
-complexity, no hints. Otherwise `learning`, and it stays in revision. Cold =
-unseen problem, no notes, no editorial. Re-solving a known problem proves memory,
-not ownership.
-
-## Curation rules
-
-- One canonical per pattern, max one variant. Extras → `reserve.md`.
-- Used ~16% of A2Z (81/495 rows) on purpose. The sheet is a menu; `patterns.md`
-  is the metric.
-- Already cut for the 1 h/day cap: 4 of 7 sorting rows, most of the 49
-  linked-list rows, `tree-right-view` (level-order duplicate), `heap-k-closest`
-  (top-k duplicate).
-
-## Revision engine
-
-- On solve: `next = today + base[confidence]`; base = 1→1d, 2→3d, 3→7d,
-  4→14d, 5→30d. Shaky (c ≤ 2) → 1 day for c=1, 2 days for c=2.
-- Sprint mode: **daily** confidence-due revisions, shaky first, then oldest;
-  plus 1 fresh problem every day. Deferred Arrays/BS rows serve as Saturday's
-  fresh question.
-- A re-solve that needs notes is **not** a revision: log c=2, it comes back.
-
-## Mocks (on the listed Saturdays — replaces that day's base block)
-
-| # | Date | Content |
-|---|---|---|
-| 1 | Sat 2027-03-13 | 1 tree/heap medium, think aloud, 35 min, then self-grade |
-| 2 | Sat 2027-03-20 | 1 graph medium, approach written before any code |
-| 3 | Sat 2027-03-27 | random medium from all 15 topics, cold, 45 min |
-
-Self-grade: brute force stated? pattern + complexity named before coding? edge
-case tested out loud? Well-communicated and buggy ≈ c=3; silent and correct ≈ c=2.
-Interviews score the talking.
-
-## CP (optional, slow)
-
-- Swap a **Sunday's fresh problem** for one CSES row. No extra time, no contests
-  until April (a 90-min virtual breaks the 1 h cap and costs a day).
-- Python is fine; switch to C++ only if a correct algorithm TLEs twice.
-
-## Drop order on a bad day
-
-**Due revisions → fresh problem → day off.** Never stack missed work onto
-tomorrow. Float covers lost days, not a 2-hour Tuesday.
-
-## Honest risk register
-
-| Risk | Mitigation |
-|---|---|
-| Trees or graphs overrun (most likely) | D's +4 float; then drop Greedy's 4th and trim graphs to 8 |
-| Adherence < 70% for 2 weeks | cut to 65 problems: drop Sorting, Bit's 4th, Greedy's 3rd–4th, 2 Trees |
-| "Just one DP problem" creep | out of scope; park it in an `apr-plan.md` |
-| Revision gap grows too long | daily due-list serves c=1 next day; stretch only on request |
-| Session expands indefinitely | base is 1 fresh + due revisions; extra questions only when asked |
-| Weekend surplus becomes the new baseline | surplus is optional, never expected; the plan is sized to 1 h/day |
-
-## What changed on 2026-12-16
-
-- **Daily confidence revision:** sprint mode serves all due revisions every day
-  (shaky first, then oldest) alongside 1 fresh problem.
-- **No hard 60-min cap on base:** finish 1 fresh + due revisions; stretch is
-  opt-in via `plan.py today --fresh N` / `--revision N` / `--stretch`.
-- **Saturday is no longer revision-only:** it serves 1 fresh question (using a
-  deferred Arrays/Binary Search row when available) + due revisions.
-- `status` pace now counts every non-off day as a fresh slot.
-
-## What changed on 2026-12-15
-
-- **Arrays and Binary Search are revision-only for now.** Remaining unsolved
-  Arrays rows (`Set Matrix Zeroes`, `Spiral Matrix`, `Maximum Product Subarray`)
-  and all 7 Binary Search rows are `deferred` at the bottom of `tracker.csv`.
-- **New/remaining topics moved up** in the fresh queue: Hashing → Sorting →
-  Stacks & Queues → Strings → Recursion → Linked List → Bit → Sliding Window →
-  Two Pointers → Trees → BST → Heaps → Greedy → Graphs.
-- **Saturday revision slots** serve 1 due re-solve (shaky first) + 1 new
-  Arrays/Binary Search question from the deferred queue. Solved/shaky Arrays
-  rows stay in the normal revision rotation.
-
-## What changed on 2026-12-04 (v3)
-
-- Started **today, Fri 12-04**; **Sun 12-06 marked off** (`plan.py off`).
-- Revision moved from a daily 10-min slot to a **Saturday-only 2-item block**
-  (B+ option). Weekdays are pure fresh.
-- `plan.py sprint` now reads `start` / `end` / `off` dates; Saturdays render as
-  revision-only; revision is triaged shaky-first.
-- Tracker re-curated to **81 rows / 77 unsolved** (cut `tree-right-view`,
-  `heap-k-closest`).
-- Mocks fixed to the last three Saturdays so they consume revision slots, not
-  fresh ones.
-- **Weekend surplus**: Sat/Sun accept extra hours; `today` shows an optional
-  stretch list, and `status` reports pace (`solved / slots → ahead|behind`) so
-  surplus translates into visible float.
+1. **Cold attempt first:** 25–30 min per question with no editorial/AI/notes.
+   Write the approach + complexity in comments *before* coding.
+2. **One hint max** after 25–30 min; then implement from the idea — never paste.
+3. **`MY INSIGHT` is mandatory** in your own words; accepted code with no
+   insight is not revision material.
+4. **Weekend re-solve from scratch** for due revisions; needing notes = log
+   `c=2`, it comes back.
+5. **No stacking debt:** drop order on a bad day = fresh → day off (weekend
+   revisions stay weekend). If 2 new is too heavy, do 1 and note it — never
+   stack missed questions onto tomorrow.
+6. If a subtopic is `solid` (two different problems cold ≤ 35 min), stop adding
+   variants from backlog until it is `shaky`.
 
 ## Files
 
 ```
-goals/dsa-cp/
-├── dsa/<id>.py        # problem files (LeetCode / A2Z)
-├── cp/<id>.py         # CSES / Codeforces
-├── curriculum.md      # this plan
-├── patterns.md        # pattern → status (the real dashboard)
-├── tracker.csv        # source of truth; row order = queue order
-├── today.md           # generated daily plan
-├── reserve.md         # extras, pulled only when a pattern is shaky
-├── .sprint-mode       # start / end / off dates
-├── tools/plan.py      # today / log / status / due / sprint / off / skip
-├── notes/<slug>.md
-├── progress/
-├── archive/           # legacy workbooks (untracked)
-└── review.md          # concept quizzes + contest mistakes only
+questions.txt        # ACTIVE plan: 220 new + 17 done + CP, with topic-block dates + links
+catalog-full.txt     # full 2,878-question backlog with links
+questions.csv        # full catalog machine-readable + active flag
+catalog-counts.md    # active vs full counts (topic + subtopic)
+tracker.csv          # source of truth: 249 rows, includes slot/subtopic/lc_id
+curriculum.md        # this plan
+patterns.md          # 97-subtopic dashboard
+today.md             # generated daily plan (2 fresh on weekdays)
+tools/plan.py        # today / prep / log / status / due / skip / off / sprint
 ```
 
-Per-problem header (write before coding; the tutor appends `REMEMBER` after):
+## What changed on 2026-12-21 (v6)
 
-```python
-# Problem: <name> | Source: <A2Z/LC/CSES> | Pattern: <name>
-# Solved: YYYY-MM-DD | Confidence: <1-5> | Time: <min>
-#
-# MY INSIGHT (my words, 1-2 lines):
-# Complexity: O(...) time, O(...) space
-#
-# REMEMBER (added after review):
-# - edge case ...
-```
+- Topic-block schedule: 12 topics across 22 weeks ending 2027-05-21.
+- Weekday load changed from 1 to **2 new questions/day** (220 new total).
+- Study days = **Mon–Sat**: 2 fresh + confidence-due revisions; **Sunday = CP / rest / backlog**.
+- Active tracker: **249 rows** (220 new + 17 done/shaky + 12 CP); full catalog
+  remains backlog. Revision schema unchanged.

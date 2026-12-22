@@ -1,23 +1,40 @@
-# dsa-cp — DSA + CP sprint
+# dsa-cp — 0x3F catalog sprint (B mapping)
 
-Goal 1 workspace: **15 topics in 4 months** (Dec 2026 → Mar 2027).
-Base daily: 1 fresh + all confidence-due revisions; stretch is opt-in.
-Plan and code version together here.
+Goal 1 workspace: **EndlessCheng / 0x3F LeetCode problem lists** — trimmed to a
+**topic-block foundation slice** for thinking-first practice (220 new + 17 kept done + 12 CP).
+Full 2,878-question catalog is kept as backlog. Deadline: **5 months (2026-12-21 → 2027-05-21)**.
+Base daily: **Mon–Sat = 2 new questions** from the current topic block + all
+confidence-due revisions; **Sunday = CP / rest / backlog**. Stretch is opt-in.
 
 ```
-dsa/            # LeetCode / A2Z problem files, one per tracker id
-cp/             # CSES / Codeforces
-tracker.csv     # queue + revision dates (row order = serving order)
-curriculum.md   # the 4-month plan
-patterns.md     # pattern -> status (the real progress metric)
-review.md       # concept quizzes + contest mistakes
-reserve.md      # curated extras, only when a pattern is shaky
-notes/          # atomic durable notes (my words)
-progress/       # session logs
-today.md        # generated daily plan
-tools/plan.py   # today / log / status / due / sprint / off / skip
-archive/        # old workbooks (untracked)
+dsa/                 # problem files by 0x3F topic folder (id = lc-<num> etc.)
+cp/                  # CSES / Codeforces
+tracker.csv          # source of truth: 249 active rows (220 new + 17 done + 12 CP)
+questions.txt        # active trimmed plan with English titles + LeetCode links
+catalog-full.txt     # full 2,878-question backlog with links
+questions.csv        # full catalog machine-readable + active flag
+catalog-counts.md    # active vs full counts table
+curriculum.md        # the 5-month plan + feasibility math
+patterns.md          # 97-subtopic dashboard (done/total + status)
+review.md            # concept quizzes + contest mistakes
+reserve.md           # curated extras, only when a pattern is shaky
+notes/               # atomic durable notes (my words)
+progress/            # session logs
+today.md             # generated daily plan
+tools/plan.py        # today / prep / log / status / due / sprint / off / skip
+archive/             # old workbooks (untracked)
 ```
+
+## Schedule (changed 2026-12-21)
+
+- **Mon–Sat:** current topic block — **2 fresh** questions/day + **all confidence-due revisions**.
+- **Sun:** **CP / rest / backlog** — optional 1 CSES/CP problem; no mandatory DSA fresh or revision.
+- **Revisions run daily Mon–Sat** by confidence due date (shaky first, then oldest).
+- **Topic blocks:** 2 weeks each by default; DP 4 weeks, Graph and Data Structures
+  3 weeks, smaller topics 1 week (see `curriculum.md`).
+- **Sunday from 2026-12-27:** CP / rest / backlog day (optional 1 CSES/CP problem).
+- **Revision schema unchanged:** `1→1d, 2→3d, 3→7d, 4→14d, 5→30d`; shaky `1→1d, 2→2d`.
+  `log` reschedules exactly as before; due items are served **daily**.
 
 ## "todays ques"
 
@@ -29,7 +46,8 @@ python3 tools/plan.py prep
 
 It writes `today.md`, creates any missing topic folders and template problem
 files for today's fresh + revision questions, and prints the list of links +
-file paths. Then I solve from those links and log with `plan.py log`.
+file paths. **Always include links for revision questions too** (not just
+fresh) in the reply. Then I solve from those links and log with `plan.py log`.
 
 ## Daily
 
@@ -40,17 +58,13 @@ python3 tools/plan.py status                 # counts + pace
 python3 tools/plan.py today --fresh 2        # stretch: extra fresh question(s)
 python3 tools/plan.py today --revision 1     # stretch: next revision item(s)
 python3 tools/plan.py today --stretch        # stretch: 1 extra fresh + 1 revision
+python3 tools/plan.py skip <id>              # skip a premium/low-value question
 ```
-
-Daily: 1 fresh problem + all confidence-due revisions. Stretch is optional and opt-in.
-
-**Sundays from 2026-12-27:** the fresh slot is one **CSES/CP** problem instead of
-DSA (revisions unchanged).
 
 ## File header (write before coding, not after)
 
 ```python
-# Problem: <name> | Source: <LC/A2Z/CSES> | Pattern: <name>
+# Problem: <name> | Source: <LC/CSES> | Pattern: <topic / subtopic>
 # Solved: YYYY-MM-DD | Confidence: <1-5> | Time: <min>
 #
 # MY INSIGHT (my words, 1-2 lines):

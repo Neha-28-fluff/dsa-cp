@@ -1,5 +1,5 @@
 # Problem: Next Greater Element I | Source: LC | Pattern: monotonic stack
-# Solved: 2026-12-20 | Confidence: 2(knew the approach but forgot appending, the -1 thingy for the remaining elements, knew we were storing indices but messed up the greater element assignment) | Time: 15 min
+# Solved: 2026-12-22 | Confidence: 2(knew the approach but forgot the -1 thingy for the remaining elements) | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - For every element in nums1, find its position in nums2, then search to its right until you find the first greater element.

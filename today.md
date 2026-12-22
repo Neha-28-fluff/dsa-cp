@@ -1,32 +1,33 @@
-# Today — Sun 2026-12-20
+# Today — Tue 2026-12-22
 
-**Sprint mode** (until 2027-03-31) — 1 fresh daily + confidence-scheduled revisions. Stretch on request.
+**Sprint mode** (until 2027-05-21) — Mon-Sat: 2 new + confidence-due revisions. Revision intervals unchanged; stretch on request.
 
-Focus: Stacks & Queues
-Topic progress: **Stacks & Queues 3/8** · queue 57 fresh left
+Focus: Sliding Window & Two Pointers
+Topic progress: **Sliding Window & Two Pointers 2/20** · queue 218 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Largest Rectangle in Histogram** — LC · Hard · Stacks & Queues / monotonic stack
-   - https://leetcode.com/problems/largest-rectangle-in-histogram/
-   - file: `~/learn/goals/dsa-cp/dsa/stacks and queues/stack-largest-rectangle.py` · log: `python3 tools/plan.py log stack-largest-rectangle <1-5> <minutes>`
+1. [ ] **Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold** — LC · Medium · Sliding Window & Two Pointers / Fixed-Size Sliding Window
+   - https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-1343.py` · log: `python3 tools/plan.py log lc-1343 <1-5> <minutes>`
+2. [ ] **K Radius Subarray Averages** — LC · Medium · Sliding Window & Two Pointers / Fixed-Size Sliding Window
+   - https://leetcode.com/problems/k-radius-subarray-averages/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-2090.py` · log: `python3 tools/plan.py log lc-2090 <1-5> <minutes>`
 
-_CP runs every Sunday from 2026-12-27 (one CSES in the fresh slot)._
+_CP runs every Sunday (one CSES in the fresh slot)._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Next Greater Element I** — c=2 · due 2026-12-20 (shaky)
+- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-22 (shaky)
+  - https://leetcode.com/problems/sliding-window-maximum/ · log: `python3 tools/plan.py log stack-sliding-window-max <1-5> <minutes>`
+- [ ] **Next Greater Element I** — c=2 · due 2026-12-22 (shaky)
   - https://leetcode.com/problems/next-greater-element-i/ · log: `python3 tools/plan.py log stack-next-greater-element-i <1-5> <minutes>`
-- [ ] **Longest Consecutive Sequence** — c=3 · due 2026-12-20
-  - https://leetcode.com/problems/longest-consecutive-sequence/ · log: `python3 tools/plan.py log hash-longest-consecutive <1-5> <minutes>`
-- [ ] **Valid Parentheses** — c=3 · due 2026-12-20
-  - https://leetcode.com/problems/valid-parentheses/ · log: `python3 tools/plan.py log stack-valid-parentheses <1-5> <minutes>`
-- [ ] **Maximum Subarray** — c=3 · due 2026-12-20
-  - https://leetcode.com/problems/maximum-subarray/ · log: `python3 tools/plan.py log arr-maximum-subarray <1-5> <minutes>`
 
 ---
 **Rules**
-- Base daily: 1 fresh + all confidence-due revisions. No clock — finish the list.
+- Mon–Sat: 2 new questions + all confidence-due revisions (shaky first, then oldest).
+- Sunday: CP / rest / backlog. No mandatory DSA fresh or revision; use it to reset or catch up.
+- Revision intervals are unchanged (c=1->1d, 2->3d, 3->7d, 4->14d, 5->30d; shaky 1->1d, 2->2d).
 - Stretch is opt-in: ask for extra fresh or revision questions.
 - A re-solve that needs notes is not a revision: log it c=2 and it comes back.
 - Log confidence immediately: 5 cold/optimal, 4 one bug, 3 hint,
