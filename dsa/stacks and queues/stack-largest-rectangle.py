@@ -1,5 +1,5 @@
 # Problem: Largest Rectangle in Histogram | Source: LC | Pattern: monotonic stack
-# Solved: 2026-12-21 | Confidence: 2(forgot the l if else thing and (n+1) range and height = h[top]) | Time: 10 min
+# Solved: 2026-12-23 | Confidence: 1(forgot the approach(pop when cur is smaller), l if(l=stk[-1]) else thing and (n+1) range and height = h[top] and appending to stck) | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - find the start and end of each bar (continuous) and calculate the area (width = end-start-1, height = bar height)
@@ -22,7 +22,10 @@
 # optimal - O(n) time, O(n) space
 #
 # REMEMBER (added after review):
-# - ...
+# - monotonic increasing stack of indices; pop when current bar is smaller (i==n sentinel forces flush)
+# - loop i in range(n+1) so the n+1 pass clears remaining bars
+# - popped height = h[top], left = stk[-1] if stk else -1, right = i, width = right-left-1
+# - only append i when i < n
 
 
 class Solution:

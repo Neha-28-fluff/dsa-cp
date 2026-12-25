@@ -1,27 +1,41 @@
-# Today — Tue 2026-12-22
+# Today — Fri 2026-12-25
 
 **Sprint mode** (until 2027-05-21) — Mon-Sat: 2 new + confidence-due revisions. Revision intervals unchanged; stretch on request.
 
 Focus: Sliding Window & Two Pointers
-Topic progress: **Sliding Window & Two Pointers 2/20** · queue 218 fresh left
+Topic progress: **Sliding Window & Two Pointers 3/20** · queue 213 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold** — LC · Medium · Sliding Window & Two Pointers / Fixed-Size Sliding Window
-   - https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/
-   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-1343.py` · log: `python3 tools/plan.py log lc-1343 <1-5> <minutes>`
-2. [ ] **K Radius Subarray Averages** — LC · Medium · Sliding Window & Two Pointers / Fixed-Size Sliding Window
-   - https://leetcode.com/problems/k-radius-subarray-averages/
-   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-2090.py` · log: `python3 tools/plan.py log lc-2090 <1-5> <minutes>`
+1. [ ] **Minimum Removals to Balance Array** — LC · Medium · Sliding Window & Two Pointers / Variable-Size Sliding Window
+   - https://leetcode.com/problems/minimum-removals-to-balance-array/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-3634.py` · log: `python3 tools/plan.py log lc-3634 <1-5> <minutes>`
+2. [ ] **Reverse String** — LC · Easy · Sliding Window & Two Pointers / Single-Sequence Two Pointers
+   - https://leetcode.com/problems/reverse-string/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-344.py` · log: `python3 tools/plan.py log lc-344 <1-5> <minutes>`
 
 _CP runs every Sunday (one CSES in the fresh slot)._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-22 (shaky)
+- [ ] **Longest Substring Without Repeating Characters** — c=1 · due 2026-12-24 (shaky)
+  - https://leetcode.com/problems/longest-substring-without-repeating-characters/ · log: `python3 tools/plan.py log lc-3 <1-5> <minutes>`
+- [ ] **Largest Rectangle in Histogram** — c=1 · due 2026-12-24 (shaky)
+  - https://leetcode.com/problems/largest-rectangle-in-histogram/ · log: `python3 tools/plan.py log stack-largest-rectangle <1-5> <minutes>`
+- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-24 (shaky)
   - https://leetcode.com/problems/sliding-window-maximum/ · log: `python3 tools/plan.py log stack-sliding-window-max <1-5> <minutes>`
-- [ ] **Next Greater Element I** — c=2 · due 2026-12-22 (shaky)
+- [ ] **Next Greater Element I** — c=2 · due 2026-12-24 (shaky)
   - https://leetcode.com/problems/next-greater-element-i/ · log: `python3 tools/plan.py log stack-next-greater-element-i <1-5> <minutes>`
+- [ ] **K Radius Subarray Averages** — c=2 · due 2026-12-25 (shaky)
+  - https://leetcode.com/problems/k-radius-subarray-averages/ · log: `python3 tools/plan.py log lc-2090 <1-5> <minutes>`
+- [ ] **Maximum Length Substring With Two Occurrences** — c=2 · due 2026-12-25 (shaky)
+  - https://leetcode.com/problems/maximum-length-substring-with-two-occurrences/ · log: `python3 tools/plan.py log lc-3090 <1-5> <minutes>`
+- [ ] **Majority Element II** — c=3 · due 2026-12-24
+  - https://leetcode.com/problems/majority-element-ii/ · log: `python3 tools/plan.py log arr-majority-ii <1-5> <minutes>`
+- [ ] **Group Anagrams** — c=3 · due 2026-12-24
+  - https://leetcode.com/problems/group-anagrams/ · log: `python3 tools/plan.py log hash-group-anagrams <1-5> <minutes>`
+- [ ] **Distinct Numbers** — c=3 · due 2026-12-25
+  - https://cses.fi/problemset/task/1621 · log: `python3 tools/plan.py log cses-1621 <1-5> <minutes>`
 
 ---
 **Rules**

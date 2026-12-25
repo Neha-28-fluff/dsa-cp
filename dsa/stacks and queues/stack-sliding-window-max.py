@@ -1,5 +1,5 @@
 # Problem: Sliding Window Maximum | Source: LC | Pattern: Stacks & Queues / monotonic deque
-# Solved: 2026-12-22 | Confidence: 1(forgot the conditions for popleft, pop, and append to ans, dq stores indices) | Time: 20 min
+# Solved: 2026-12-23 | Confidence: 1(forgot it was deque ques;forgot the conditions for popleft, dq stores indices) | Time: 10 min
 #
 #   rom collections import deque
 #    dq = deque()
@@ -26,7 +26,10 @@
 #  optimal: O(n) time, O(k) space
 #
 # REMEMBER (added after review):
-# - ...
+# - this is a monotonic deque problem (not heap / not plain sliding window)
+# - dq stores indices, not values -> compare nums[dq[-1]], answer is nums[dq[0]]
+# - popleft when dq[0] <= i-k (out of window); pop back while nums[dq[-1]] < nums[i]
+# - append answer only once i >= k-1
 
 
 from collections import deque
