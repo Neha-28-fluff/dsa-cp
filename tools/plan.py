@@ -11,6 +11,8 @@
   python3 tools/plan.py sprint YYYY-MM-DD  # 4-month mode: daily confidence revision
   python3 tools/plan.py sprint off         # back to the normal load
   python3 tools/plan.py exam YYYY-MM-DD    # 1 problem + 1 revision/day until then
+  python3 tools/plan.py weekly             # weekly confidence/pattern review + new questions
+  python3 tools/plan.py weekly --add       # also queue recommended questions into tracker.csv
 
 Row order in tracker.csv is the queue order. Confidence anchors:
   5 cold + optimal, 4 one bug, 3 needed a hint, 2 needed the idea, 1 could not solve.
@@ -20,6 +22,7 @@ Revision base intervals (days): 1->1, 2->3, 3->7, 4->14, 5->30.
 import csv
 import os
 import sys
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -28,9 +31,13 @@ TRACKER = ROOT / "tracker.csv"
 TODAY = ROOT / "today.md"
 EXAM_FILE = ROOT / ".exam-mode"
 SPRINT_FILE = ROOT / ".sprint-mode"
+CATALOG = ROOT / "questions.csv"
+PROGRESS = ROOT / "progress"
 
 # Sundays from this date: the fresh slot is one CSES/CP problem instead of DSA.
 CP_SUNDAY_START = date(2026, 12, 27)
+# Weekly confidence/pattern review auto-runs on Sundays from this date.
+WEEKLY_START = date(2027, 1, 3)
 
 BASE = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}
 SHAKY_BASE = {1: 1, 2: 2}
@@ -456,6 +463,15 @@ def cmd_prep(extra_fresh=0, extra_rev=0):
         print(f"  - `{rel}`{tag}")
     print("\nFolders/templates are ready. Log after solving: "
           "`python3 tools/plan.py log <id> <1-5> <minutes>`")
+    day = today()
+    if day.weekday() == 6 and day >= WEEKLY_START:
+        wpath = cmd_weekly(quiet=True)
+        print(f"Weekly review saved: {wpath.relative_to(ROOT)}")
+        wtext = wpath.read_text()
+        heading = "## New questions for shaky & average patterns"
+        if heading in wtext:
+            section = wtext.split(heading, 1)[1].strip()
+            print(f"\n{heading}\n\n{section}")
 
 
 def cmd_log(args):
@@ -622,6 +638,205 @@ def cmd_skip(args):
     print(f"skipped {args[0]}")
 
 
+def week_bounds(day):
+    """Monday..Sunday date range and ISO week label for `day`."""
+    start = day - timedelta(days=day.weekday())
+    end = start + timedelta(days=6)
+    iso = start.isocalendar()
+    return start, end, f"{iso[0]}-W{iso[1]:02d}"
+
+
+def load_catalog():
+    if not CATALOG.exists():
+        return []
+    with CATALOG.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def topic_folder(rows, topic):
+    """Most-used existing folder for a topic (so new files land beside old ones)."""
+    dirs = Counter()
+    for r in rows:
+        if r.get("topic") != topic:
+            continue
+        f = (r.get("file") or "").strip()
+        rel = f[len("~/learn/goals/dsa-cp/"):] if f.startswith("~/learn/goals/dsa-cp/") else f
+        parts = Path(rel).parts
+        if len(parts) >= 2 and parts[0] in ("dsa", "cp"):
+            dirs[Path(*parts[:-1]).as_posix()] += 1
+    if dirs:
+        return dirs.most_common(1)[0][0]
+    fallback = TOPIC_DIR.get(topic, topic.lower().replace(" & ", "-").replace(" ", "-"))
+    return f"dsa/{fallback}"
+
+
+def catalog_candidates(catalog, rows, topic, pattern, per_pattern):
+    """Fresh catalog questions matching a pattern, easiest first, no premium/dupes."""
+    taken = {r["id"] for r in rows}
+    out = []
+    for q in catalog:
+        if q.get("topic") != topic or q.get("subtopic") != pattern:
+            continue
+        qid = q.get("lc_id") or ""
+        if not qid or qid in taken:
+            continue
+        if q.get("active") == "yes" or q.get("done") == "yes" or q.get("member") == "yes":
+            continue
+        out.append(q)
+
+    def rank(q):
+        diff = {"Easy": 0, "Medium": 1, "Hard": 2}.get(q.get("difficulty"), 3)
+        try:
+            rating = int(float(q.get("rating") or 99999))
+        except ValueError:
+            rating = 99999
+        digits = "".join(ch for ch in q.get("lc_id", "") if ch.isdigit())
+        return (diff, rating, int(digits or 999999), q.get("title") or "")
+
+    out.sort(key=rank)
+    return out[:per_pattern]
+
+
+def cmd_weekly(args=None, quiet=False, write=True, day=None):
+    """Weekly confidence-by-pattern review + new questions for shaky/average patterns."""
+    args = args or []
+    add = "--add" in args
+    limit = 10
+    per_pattern = 2
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--limit" and i + 1 < len(args) and args[i + 1].isdigit():
+            limit = int(args[i + 1]); i += 2; continue
+        if a.startswith("--limit=") and a.split("=", 1)[1].isdigit():
+            limit = int(a.split("=", 1)[1]); i += 1; continue
+        if a in ("--per-pattern", "--per") and i + 1 < len(args) and args[i + 1].isdigit():
+            per_pattern = int(args[i + 1]); i += 2; continue
+        if a.startswith("--per-pattern=") and a.split("=", 1)[1].isdigit():
+            per_pattern = int(a.split("=", 1)[1]); i += 1; continue
+        i += 1
+
+    rows = load()
+    day = day or today()
+    start, end, label = week_bounds(day)
+    start_s, end_s = start.isoformat(), end.isoformat()
+
+    attempted = [r for r in rows if r.get("confidence", "").isdigit()]
+    new_this_week = [r for r in attempted if start_s <= (r.get("solved_on") or "") <= end_s]
+    revised_this_week = [r for r in attempted
+                         if start_s <= (r.get("last_revised") or "") <= end_s
+                         and not (start_s <= (r.get("solved_on") or "") <= end_s)]
+
+    groups = defaultdict(list)
+    for r in attempted:
+        groups[(r["topic"], r["pattern"])].append(r)
+
+    stats = []
+    for (topic, pattern), rs in groups.items():
+        confs = [int(r["confidence"]) for r in rs]
+        avg = sum(confs) / len(confs)
+        shaky = sum(1 for c in confs if c <= 2)
+        week_rs = [r for r in rs if start_s <= (r.get("last_revised") or "") <= end_s]
+        week_avg = (sum(int(r["confidence"]) for r in week_rs) / len(week_rs)) if week_rs else None
+        kind = "shaky" if avg < 3.0 else ("average" if avg < 4.0 else "strong")
+        stats.append({
+            "topic": topic, "pattern": pattern, "n": len(rs), "avg": avg,
+            "shaky": shaky, "kind": kind, "week_n": len(week_rs),
+            "week_avg": week_avg, "rows": rs,
+        })
+    stats.sort(key=lambda s: ({"shaky": 0, "average": 1, "strong": 2}[s["kind"]],
+                              s["avg"], -s["shaky"], -s["n"], s["topic"], s["pattern"]))
+
+    catalog = load_catalog()
+    weak = [s for s in stats if s["kind"] in ("shaky", "average")][:limit]
+    recs = []  # (stat, [catalog rows])
+    for s in weak:
+        cands = catalog_candidates(catalog, rows, s["topic"], s["pattern"], per_pattern)
+        if cands:
+            recs.append((s, cands))
+
+    all_avg = (sum(int(r["confidence"]) for r in attempted) / len(attempted)
+               if attempted else 0)
+
+    def fmt_row(r):
+        return f"{r['problem']} (c={r['confidence']}, {r.get('last_revised') or r.get('solved_on')})"
+
+    lines = [f"# Weekly Review — {label} ({start_s} → {end_s})", ""]
+    lines += ["## Activity this week", ""]
+    lines.append(f"- New solved: {len(new_this_week)}")
+    for r in new_this_week:
+        lines.append(f"  - {fmt_row(r)}")
+    lines.append(f"- Revisions logged: {len(revised_this_week)}")
+    for r in revised_this_week:
+        lines.append(f"  - {fmt_row(r)}")
+    lines.append(f"- Attempted total: {len(attempted)} · overall avg confidence {all_avg:.1f}")
+    lines.append("")
+
+    lines += ["## Pattern confidence", "",
+              "| Pattern | n | Avg c | Shaky | This week | Status |",
+              "|---|---:|---:|---:|---|---|"]
+    for s in stats:
+        wk = f"{s['week_n']} @ {s['week_avg']:.1f}" if s["week_n"] else "—"
+        lines.append(f"| {s['topic']} / {s['pattern']} | {s['n']} | {s['avg']:.1f} | "
+                     f"{s['shaky']} | {wk} | {s['kind']} |")
+    lines.append("")
+
+    lines += ["## New questions for shaky & average patterns", ""]
+    if not recs:
+        lines.append("_No catalog matches for current weak patterns._")
+        lines.append("")
+    for s, cands in recs:
+        wk = f" · this week {s['week_avg']:.1f}" if s["week_avg"] is not None else ""
+        lines.append(f"### [{s['kind']}] {s['topic']} / {s['pattern']} — avg {s['avg']:.1f} "
+                     f"({s['n']} solved, {s['shaky']} shaky{wk})")
+        for q in cands:
+            diff = q.get("difficulty") or "?"
+            num = (q['lc_id'].split("-", 1)[1] if "-" in q['lc_id'] else q['lc_id'])
+            lines.append(f"- [ ] **{q['title']}** — LC {num} · {diff} · {q['url']} · "
+                         f"id `{q['lc_id']}`")
+        lines.append("")
+
+    if recs:
+        lines.append("Queue recommendations into tracker (slot `weekly`, not daily queue): "
+                     "`python3 tools/plan.py weekly --add`")
+        lines.append("")
+
+    text = "\n".join(lines) + "\n"
+
+    out_path = PROGRESS / f"weekly-{label}.md"
+    if write:
+        PROGRESS.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text)
+    if not quiet:
+        print(text.rstrip())
+        if write:
+            print(f"\nSaved: {out_path.relative_to(ROOT)}")
+
+    if add:
+        added = 0
+        for s, cands in recs:
+            folder = topic_folder(rows, s["topic"])
+            for q in cands:
+                qid = q["lc_id"]
+                if any(r["id"] == qid for r in rows):
+                    continue
+                rows.append({
+                    "id": qid, "topic": s["topic"], "pattern": s["pattern"], "track": "dsa",
+                    "problem": q["title"], "source": "LC", "url": q["url"],
+                    "difficulty": q.get("difficulty") or "", "status": "todo",
+                    "confidence": "", "solved_on": "", "last_revised": "",
+                    "next_revision": "", "time_min": "",
+                    "file": f"~/learn/goals/dsa-cp/{folder}/{qid}.py",
+                    "slot": "weekly", "subtopic": q["subtopic"], "lc_id": qid,
+                })
+                added += 1
+        if added:
+            save(rows)
+        if not quiet:
+            print(f"Added {added} recommended question(s) to tracker.csv (slot=weekly).")
+    return out_path
+
+
 def parse_today_args(args):
     """Parse optional stretch flags: --stretch, --fresh [N], --revision [N]."""
     extra_fresh = extra_rev = 0
@@ -682,6 +897,8 @@ def main():
         cmd_sprint(args)
     elif cmd == "off":
         cmd_off(args)
+    elif cmd in ("weekly", "week"):
+        cmd_weekly(args)
     else:
         sys.exit(__doc__)
 

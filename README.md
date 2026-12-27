@@ -49,6 +49,25 @@ files for today's fresh + revision questions, and prints the list of links +
 file paths. **Always include links for revision questions too** (not just
 fresh) in the reply. Then I solve from those links and log with `plan.py log`.
 
+## Weekly review
+
+Every Sunday, `weekly` analyzes confidence by pattern for the week and writes
+`progress/weekly-YYYY-Www.md`. It lists patterns as **shaky** (avg < 3),
+**average** (avg 3–3.9) or **strong** (avg >= 4), shows this week's refreshed
+confidence next to the all-time average, and recommends new catalog questions
+for shaky/average patterns.
+
+```bash
+python3 tools/plan.py weekly                 # print + save this week's review
+python3 tools/plan.py weekly --add           # also queue recommendations (slot=weekly)
+python3 tools/plan.py weekly --limit 12      # analyze more patterns
+python3 tools/plan.py weekly --per-pattern 3 # 3 recommendations per pattern
+```
+
+Starting **Sunday 2027-01-03**, Sunday `prep` ("todays ques") auto-saves the
+weekly report and prints the new recommended questions for shaky/average
+patterns.
+
 ## Daily
 
 ```bash
