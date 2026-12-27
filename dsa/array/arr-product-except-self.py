@@ -1,5 +1,5 @@
 # Problem: Product of Array Except Self | Source: LC | Pattern: prefix-suffix products - no division
-# Solved: 2026-12-13 | Confidence: 4 | Time: 3 min 
+# Solved: 2026-12-27 | Confidence: 5(suffix and prefix) | Time: 3 min 
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - running 2 loops and computing the product for each element except itself. [O(n(n-1)) time]

@@ -1,5 +1,5 @@
 # Problem: Maximum Length Substring With Two Occurrences | Source: LC | Pattern: Sliding Window & Two Pointers / Variable-Size Sliding Window
-# Solved: 2026-12-23 | Confidence: 2 | Time: 5 min
+# Solved: 2026-12-27 | Confidence: 3(forgot the adding is before checking) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - for every start i, extend j until some character appears 3 times; track max length.

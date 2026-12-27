@@ -1,5 +1,5 @@
 # Problem: Set Matrix Zeroes | Source: LC | Pattern: arrays / in-place markers
-# Solved: 2026-12-19 | Confidence: 3 | Time:30 min
+# Solved: 2026-12-27 | Confidence: 4 | Time:30 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute - 2 nested loops to find which cell is zero, then if cell is zero, mark the corresponding row and column using 2 loops as "." and finally separately using 2 more nested loops to set the corresponding row and column to zero.

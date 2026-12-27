@@ -1,5 +1,5 @@
 # Problem: Two Sum | Source: LC 1 | Pattern: hash lookup (one-pass map)
-# Solved: 2026-12-13 | Confidence: 4 | Time: 2min
+# Solved: 2026-12-27 | Confidence: 5(hashset) | Time: 2min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # The key insight is to use a hash map to store the values we've seen so far and their indices. When we encounter a new value, we check if its complement (k - value) is already in the hash map. If it is, we've found our pair.

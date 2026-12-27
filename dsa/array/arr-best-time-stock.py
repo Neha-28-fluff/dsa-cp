@@ -1,5 +1,5 @@
 # Problem: Best Time to Buy and Sell Stock | Source: LC | Pattern: running min
-# Solved: 2026-12-13 | Confidence: 4 | Time: 1 min 30 sec
+# Solved: 2026-12-27 | Confidence: 5(keep track of min price and max profit) | Time: 1 min 30 sec
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute force: check all pairs of prices, find max profit

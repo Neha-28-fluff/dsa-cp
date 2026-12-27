@@ -1,5 +1,5 @@
 # Problem: Daily Temperatures | Source: LC | Pattern: monotonic stack
-# Solved: 2026-12-19 | Confidence: 3(not so confident) | Time: 10 min
+# Solved: 2026-12-27 | Confidence: 3 | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute: use nested loops and use j-i when warmer day found
@@ -11,7 +11,7 @@
 # optimal: O(n) time, O(n) space
 #
 # REMEMBER (added after review):
-# - ...
+# - use decresaing monotonic stack to store indices of temperatures, and pop when current temperature is greater than the temperature at the index stored at the top of the stack
 
 
 class Solution:

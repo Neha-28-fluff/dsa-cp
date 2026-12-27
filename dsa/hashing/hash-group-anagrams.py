@@ -1,5 +1,5 @@
 # Problem: Group Anagrams | Source: LC | Pattern: hashing / key by sorted/count
-# Solved: 2026-12-17 | Confidence: 3  | Time: 2 min
+# Solved: 2026-12-27 | Confidence: 3 (forgot the format of setdefault) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # create a key for each string by sorting its characters and use that key to group anagrams together in a dictionary.

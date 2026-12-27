@@ -1,5 +1,5 @@
 # Problem: Reverse String Prefix | Source: LC | Pattern: Sliding Window & Two Pointers / Single-Sequence Two Pointers
-# Solved: 2026-12-25 | Confidence: 2 | Time: 10 min
+# Solved: 2026-12-27 | Confidence: 3 | Time: 2 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # 1st approach: Use a while loop to reverse the first k characters and append the rest of the string.

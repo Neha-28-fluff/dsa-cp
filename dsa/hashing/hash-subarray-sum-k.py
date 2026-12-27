@@ -1,5 +1,5 @@
 # Problem: Subarray Sum Equals K | Source: LC | Pattern: hashing / prefix + count map
-# Solved: 2026-12-19 | Confidence: 3 | Time: 5 min
+# Solved: 2026-12-27 | Confidence: 3(forgot d = {0: 1} and target = cur - k) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute : run 2 nested loops and check every combination of subarrays and check if sum == k (dont stop even if found one, as there can be multiple subarrays and negative numbers)

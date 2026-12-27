@@ -1,5 +1,5 @@
 # Problem: Min Stack | Source: LC | Pattern: design
-# Solved: 2026-12-13 | Confidence: 4 | Time: 3 min
+# Solved: 2026-12-27  | Confidence: 4(add when top is less than val) | Time: 3 min
 
 # MY INSIGHT (my words, 1-2 lines):
 # use 2 stacks, one normal stack, one for minimums.

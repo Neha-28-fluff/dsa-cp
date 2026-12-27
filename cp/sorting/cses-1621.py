@@ -1,5 +1,5 @@
 # Problem: Distinct Numbers | Source: CSES | Pattern: sorting
-# Solved: 2026-12-17 | Confidence: 3 | Time: 2 min
+# Solved: 2026-12-27 | Confidence: 3(use sorting, all tes cases passed) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute: O(n^2) time and O(n) space - make an array for storing distinct numbers and for each number in arr, check if its already in distinct array, if not then add in distinct. return len of distinct.
@@ -37,6 +37,8 @@ def distinct(n, arr):
         if i == 0 or arr[i] != arr[i-1]:
             cnt += 1
     return cnt
+
+    # return len(set(arr))
 
 if __name__ == "__main__":
     n = int(input())

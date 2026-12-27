@@ -1,5 +1,5 @@
 # Problem: Longest Substring Without Repeating Characters | Source: LC | Pattern: Sliding Window & Two Pointers / Variable-Size Sliding Window
-# Solved: 2026-12-23 | Confidence: 1 | Time: 10 min
+# Solved: 2026-12-27 | Confidence: 3 | Time: 3 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute- For every index i, check if the substring from i to j has unique characters. If yes, update the max length.

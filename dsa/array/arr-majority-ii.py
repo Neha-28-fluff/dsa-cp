@@ -1,5 +1,5 @@
 # Problem: Majority Element II | Source: LC 229 | Pattern: Boyer-Moore
-# Solved: 2026-12-17 | Confidence: 3 | Time: 5 min
+# Solved: 2026-12-27 | Confidence: 3(confused about the loop ladder and count function) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 #  brute: use dict to count occurrences of each number, then check which numbers have counts greater than n/3

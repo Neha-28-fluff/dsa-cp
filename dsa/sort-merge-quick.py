@@ -1,5 +1,5 @@
 # Problem: Merge Sort + Quick Sort (implement) | Source: A2Z | Pattern: divide & conquer
-# Solved: 2026-12-19 | Confidence: 3(knew the approach but needed to implement it correctly) | Time: 20 min
+# Solved: 2026-12-27 | Confidence: 3(knew the approach but needed to implement it correctly) | Time: 20 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # merge sort: divide the array into halves recursively until we reach arrays of size 1, then merge them back together in sorted order.
@@ -22,7 +22,7 @@
 
 def merge(arr, l, m, r):
     n_l = m-l+1
-    n_r = r-m
+    n_r = r-m # r-(m+1)+1
 
     left_arr = [0]*n_l
     right_arr = [0]*n_r

@@ -1,5 +1,5 @@
 # Problem: Next Permutation | Source: LC | Pattern: arrays / index math
-# Solved: 2026-12-19 | Confidence: 3 | Time: 15 min
+# Solved: 2026-12-27 | Confidence: 3 | Time: 15 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # 1. Brute Force – Generate all permutations

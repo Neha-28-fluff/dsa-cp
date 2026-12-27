@@ -1,5 +1,5 @@
 # Problem: K Radius Subarray Averages | Source: LC | Pattern: Sliding Window & Two Pointers / Fixed-Size Sliding Window
-# Solved: 2026-12-23 | Confidence: 2(remeber the ranges and what to add and subtract) | Time: 5 min
+# Solved: 2026-12-27 | Confidence: 2(remeber the ranges and what to add and subtract) | Time: 8 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute: For every index i, check if the subarray of length 2k+1 exists. If yes, calculate the sum of the subarray and take the average. range - k, n-k

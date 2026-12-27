@@ -1,5 +1,5 @@
 # Problem: Longest Consecutive Sequence | Source: LC | Pattern: hash set
-# Solved: 2026-12-20 | Confidence: 3(forgot why we use a hash set, longest inside while loop) | Time: 5min
+# Solved: 2026-12-27 | Confidence: 4(forgot longest inside while loop) | Time: 5min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # brute force: sort and check consecutive(arr[i+1] == arr[i]+1) and keep track of longest
