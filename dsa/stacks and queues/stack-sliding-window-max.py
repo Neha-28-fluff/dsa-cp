@@ -1,5 +1,5 @@
 # Problem: Sliding Window Maximum | Source: LC | Pattern: Stacks & Queues / monotonic deque
-# Solved: 2026-12-27 | Confidence: 1(forgot it was deque ques;forgot the conditions for popleft, dq stores indices) | Time: 20 min
+# Solved: 2026-12-28 | Confidence: 1(forgot decreasing monotonic deque) | Time: 20 min
 #
 #   rom collections import deque
 #    dq = deque()
