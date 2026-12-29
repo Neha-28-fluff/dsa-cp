@@ -1,5 +1,5 @@
 # Problem: Longest Subarray of 1's After Deleting One Element | Source: LC | Pattern: Sliding Window & Two Pointers / Variable-Size Sliding Window
-# Solved: 2026-12-27 | Confidence: 2 (cnt_0 and r-l)  | Time: 10min
+# Solved: 2026-12-29 | Confidence: 3 (cnt_0 and r-l)  | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # maintain a sliding window with at most one zero, and calculate the length of the window minus one (to account for the deletion).

@@ -1,29 +1,31 @@
-# Today — Mon 2026-12-28
+# Today — Tue 2026-12-29
 
 **Sprint mode** (until 2027-05-21) — Mon-Sat: 2 new + confidence-due revisions. Revision intervals unchanged; stretch on request.
 
 Focus: Sliding Window & Two Pointers
-Topic progress: **Sliding Window & Two Pointers 9/20** · queue 208 fresh left
+Topic progress: **Sliding Window & Two Pointers 11/20** · queue 204 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Adding Spaces to a String** — LC · Medium · Sliding Window & Two Pointers / Two-Sequence Two Pointers
-   - https://leetcode.com/problems/adding-spaces-to-a-string/
-   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-2109.py` · log: `python3 tools/plan.py log lc-2109 <1-5> <minutes>`
-2. [ ] **Minimum Common Value** — LC · Easy · Sliding Window & Two Pointers / Two-Sequence Two Pointers
-   - https://leetcode.com/problems/minimum-common-value/
-   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-2540.py` · log: `python3 tools/plan.py log lc-2540 <1-5> <minutes>`
+1. [ ] **Number of Arithmetic Triplets** — LC · Easy · Sliding Window & Two Pointers / Three Pointers
+   - https://leetcode.com/problems/number-of-arithmetic-triplets/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-2367.py` · log: `python3 tools/plan.py log lc-2367 <1-5> <minutes>`
+2. [ ] **Max Consecutive Ones** — LC · Easy · Sliding Window & Two Pointers / Grouped Loops
+   - https://leetcode.com/problems/max-consecutive-ones/
+   - file: `~/learn/goals/dsa-cp/dsa/sliding-window-two-pointers/lc-485.py` · log: `python3 tools/plan.py log lc-485 <1-5> <minutes>`
 
 _CP runs every Sunday (one CSES in the fresh slot)._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Minimum Removals to Balance Array** — c=1 · due 2026-12-28 (shaky)
-  - https://leetcode.com/problems/minimum-removals-to-balance-array/ · log: `python3 tools/plan.py log lc-3634 <1-5> <minutes>`
-- [ ] **Largest Rectangle in Histogram** — c=1 · due 2026-12-28 (shaky)
+- [ ] **Largest Rectangle in Histogram** — c=1 · due 2026-12-29 (shaky)
   - https://leetcode.com/problems/largest-rectangle-in-histogram/ · log: `python3 tools/plan.py log stack-largest-rectangle <1-5> <minutes>`
-- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-28 (shaky)
+- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-29 (shaky)
   - https://leetcode.com/problems/sliding-window-maximum/ · log: `python3 tools/plan.py log stack-sliding-window-max <1-5> <minutes>`
+- [ ] **K Radius Subarray Averages** — c=2 · due 2026-12-29 (shaky)
+  - https://leetcode.com/problems/k-radius-subarray-averages/ · log: `python3 tools/plan.py log lc-2090 <1-5> <minutes>`
+- [ ] **Longest Subarray of 1's After Deleting One Element** — c=2 · due 2026-12-29 (shaky)
+  - https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/ · log: `python3 tools/plan.py log lc-1493 <1-5> <minutes>`
 
 ---
 **Rules**
