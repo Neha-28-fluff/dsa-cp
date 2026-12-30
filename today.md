@@ -1,9 +1,9 @@
-# Today — Tue 2026-12-29
+# Today — Wed 2026-12-30
 
 **Sprint mode** (until 2027-05-21) — Mon-Sat: 2 new + confidence-due revisions. Revision intervals unchanged; stretch on request.
 
 Focus: Sliding Window & Two Pointers
-Topic progress: **Sliding Window & Two Pointers 11/20** · queue 204 fresh left
+Topic progress: **Sliding Window & Two Pointers 13/20** · queue 204 fresh left
 
 ## 1. Fresh
 
@@ -18,14 +18,12 @@ _CP runs every Sunday (one CSES in the fresh slot)._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Largest Rectangle in Histogram** — c=1 · due 2026-12-29 (shaky)
+- [ ] **Merge Sorted Array** — c=1 · due 2026-12-30 (shaky)
+  - https://leetcode.com/problems/merge-sorted-array/ · log: `python3 tools/plan.py log lc-88 <1-5> <minutes>`
+- [ ] **Largest Rectangle in Histogram** — c=1 · due 2026-12-30 (shaky)
   - https://leetcode.com/problems/largest-rectangle-in-histogram/ · log: `python3 tools/plan.py log stack-largest-rectangle <1-5> <minutes>`
-- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-29 (shaky)
+- [ ] **Sliding Window Maximum** — c=1 · due 2026-12-30 (shaky)
   - https://leetcode.com/problems/sliding-window-maximum/ · log: `python3 tools/plan.py log stack-sliding-window-max <1-5> <minutes>`
-- [ ] **K Radius Subarray Averages** — c=2 · due 2026-12-29 (shaky)
-  - https://leetcode.com/problems/k-radius-subarray-averages/ · log: `python3 tools/plan.py log lc-2090 <1-5> <minutes>`
-- [ ] **Longest Subarray of 1's After Deleting One Element** — c=2 · due 2026-12-29 (shaky)
-  - https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/ · log: `python3 tools/plan.py log lc-1493 <1-5> <minutes>`
 
 ---
 **Rules**

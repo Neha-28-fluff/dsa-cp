@@ -1,11 +1,10 @@
 # Problem: Merge Sorted Array | Source: LC | Pattern: Sliding Window & Two Pointers / Two-Sequence Two Pointers
-# Solved: 2026-12-29 | Confidence: 1 | Time: 20 min
+# Solved: 2026-12-30 | Confidence: 3 | Time: 20 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # Use two pointers to merge the two sorted arrays in-place, starting from the end.
 # 
-# Complexity: O(...) time, O(...) space
-# O(m+n) time, O(1) space
+# Complexity: O(m+n) time, O(1) space
 #
 # REMEMBER (added after review):
 # - add the remaining elements of nums2 to nums1 if any left after the main loop

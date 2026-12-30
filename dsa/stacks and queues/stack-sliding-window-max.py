@@ -1,5 +1,5 @@
 # Problem: Sliding Window Maximum | Source: LC | Pattern: Stacks & Queues / monotonic deque
-# Solved: 2026-12-29 | Confidence: 1(forgot decreasing monotonic deque and dq stores indices) | Time: 10 min
+# Solved: 2026-12-30 | Confidence: 1(forgot decreasing monotonic deque and dq stores indices and i >= k-1) | Time: 10 min
 #
 #   rom collections import deque
 #    dq = deque()
@@ -21,13 +21,10 @@
 # The front of the deque will always give the maximum for the current window.
 # Before index k-1, the window is incomplete. From index k-1 onwards, every new element completes a new sliding window.
 
-# Complexity: O(...) time, O(...) space
-#  brute: O(n*k) time, O(k) space
-#  optimal: O(n) time, O(k) space
+# Complexity: O(n) time, O(k) space (optimal; brute O(n*k) time)
 #
 # REMEMBER (added after review):
-# decreasing monotonic deque: dq stores indices, not values -> compare nums[dq[-1]], answer is nums[dq[0]]
-# - this is a monotonic deque problem (not heap / not plain sliding window)
+# - decreasing monotonic deque (not heap / not plain sliding window)
 # - dq stores indices, not values -> compare nums[dq[-1]], answer is nums[dq[0]]
 # - popleft when dq[0] <= i-k (out of window); pop back while nums[dq[-1]] < nums[i]
 # - append answer only once i >= k-1
