@@ -1,5 +1,5 @@
 # Problem: Minimum Removals to Balance Array | Source: LC | Pattern: Sliding Window & Two Pointers / Variable-Size Sliding Window
-# Solved: 2026-12-29 | Confidence: 2(forgot r-l+1) | Time: 10 min
+# Solved: 2026-12-31 | Confidence: 3(forgot r-l+1) | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # sort and while nums[r] > k * nums[l] : move l forward. Keep track of the largest valid window size (r-l+1)

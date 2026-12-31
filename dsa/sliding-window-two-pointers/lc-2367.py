@@ -1,5 +1,5 @@
 # Problem: Number of Arithmetic Triplets | Source: LC | Pattern: Sliding Window & Two Pointers / Three Pointers
-# Solved: 2026-12-30 | Confidence: 1(couldnt think of the approach) | Time: 10min
+# Solved: 2026-12-31 | Confidence: 1(use if else if else, use logic to remember which pointers to move) | Time: 10min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # The key is to use a set for O(1) lookup and iterate through the array to find valid triplets.
