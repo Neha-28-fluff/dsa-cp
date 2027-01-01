@@ -1,5 +1,5 @@
 # Problem: Longer Contiguous Segments of Ones than Zeros | Source: LC | Pattern: Sliding Window & Two Pointers / Grouped Loops
-# Solved: 2026-12-31 | Confidence: 1 | Time:20 min
+# Solved: 2027-01-01 | Confidence: 2 | Time:10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # use 2 pointers to find the length of contiguous segments of 1s and 0s. Keep track of the maximum length of 1s and 0s. 
