@@ -1,5 +1,5 @@
 # Problem: Consecutive Characters | Source: LC | Pattern: Sliding Window & Two Pointers / Grouped Loops
-# Solved:2026-12-31 | Confidence: 2 | Time: 10 min
+# Solved: 2027-01-02 | Confidence: 3 | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # use 2 pointers to keep track of the start and end of the current group of characters. Update the maximum length whenever the character changes. use r-l+1 to calculate before incrementing r.

@@ -1,5 +1,5 @@
 # Problem: Find First and Last Position of Element in Sorted Array | Source: LC | Pattern: Binary Search / Binary Search
-# Solved: 2027-01-01 | Confidence: 1 | Time: 20 min
+# Solved: 2027-01-02 | Confidence: 3(remeber the check condition for [-1,-1] and ub-1) | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # mid = l+(h-l)//2

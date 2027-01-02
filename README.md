@@ -4,7 +4,8 @@ Goal 1 workspace: **EndlessCheng / 0x3F LeetCode problem lists** — trimmed to 
 **topic-block foundation slice** for thinking-first practice (220 new + 17 kept done + 12 CP).
 Full 2,878-question catalog is kept as backlog. Deadline: **5 months (2026-12-21 → 2027-05-21)**.
 Base daily: **Mon–Sat = 2 new questions** from the current topic block + all
-confidence-due revisions; **Sunday = CP / rest / backlog**. Stretch is opt-in.
+confidence-due revisions; **Sunday = 1 CP + weekly review questions + all
+confidence-due revisions** (no new DSA). Stretch is opt-in.
 
 ```
 dsa/                 # problem files by 0x3F topic folder (id = lc-<num> etc.)
@@ -27,12 +28,12 @@ archive/             # old workbooks (untracked)
 
 ## Schedule (changed 2026-12-21)
 
-- **Mon–Sat:** current topic block — **2 fresh** questions/day + **all confidence-due revisions**.
-- **Sun:** **CP / rest / backlog** — optional 1 CSES/CP problem; no mandatory DSA fresh or revision.
-- **Revisions run daily Mon–Sat** by confidence due date (shaky first, then oldest).
+- **Mon–Sat:** current topic block — **2 fresh** questions/day (max 1 Easy/day; Easy is skipped for the next Medium) + **all confidence-due revisions**.
+- **Sun:** **1 CSES/CP problem + weekly review questions + all confidence-due revisions** — no new DSA fresh.
+- **Revisions run daily** by confidence due date (shaky first, then oldest), including Sunday.
 - **Topic blocks:** 2 weeks each by default; DP 4 weeks, Graph and Data Structures
   3 weeks, smaller topics 1 week (see `curriculum.md`).
-- **Sunday from 2026-12-27:** CP / rest / backlog day (optional 1 CSES/CP problem).
+- **Sunday from 2026-12-27:** CP + review day (1 CSES + weekly review questions + due revisions; no new DSA).
 - **Revision schema unchanged:** `1→1d, 2→3d, 3→7d, 4→14d, 5→30d`; shaky `1→1d, 2→2d`.
   `log` reschedules exactly as before; due items are served **daily**.
 
@@ -65,8 +66,8 @@ python3 tools/plan.py weekly --per-pattern 3 # 3 recommendations per pattern
 ```
 
 Starting **Sunday 2027-01-03**, Sunday `prep` ("todays ques") auto-saves the
-weekly report and prints the new recommended questions for shaky/average
-patterns.
+weekly report, queues the top 6 recommendations for shaky/average patterns
+(`slot=weekly`), and includes them in `today.md` alongside CP + due revisions.
 
 ## Daily
 

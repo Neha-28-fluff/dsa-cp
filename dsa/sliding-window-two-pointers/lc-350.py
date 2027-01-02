@@ -1,5 +1,5 @@
 # Problem: Intersection of Two Arrays II | Source: LC | Pattern: Sliding Window & Two Pointers / Two-Sequence Two Pointers
-# Solved: 2026-12-31 | Confidence: 2(sort first;2pointer or use hashmap and extra array)  | Time: 10 min
+# Solved: 2027-01-02 | Confidence: 3(sort first;2pointer or use hashmap and extra array)  | Time: 10 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # hashmap - Use a hashmap to store the frequency of elements in the first array, then iterate through the second array to find common elements.

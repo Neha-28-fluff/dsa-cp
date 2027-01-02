@@ -1,31 +1,24 @@
-# Today — Fri 2027-01-01
+# Today — Sat 2027-01-02
 
 **Sprint mode** (until 2027-05-21) — Mon-Sat: 2 new + confidence-due revisions. Revision intervals unchanged; stretch on request.
 
 Focus: Binary Search
-Topic progress: **Binary Search 0/20** · queue 200 fresh left
+Topic progress: **Binary Search 3/20** · queue 196 fresh left
 
 ## 1. Fresh
 
-1. [ ] **Find First and Last Position of Element in Sorted Array** — LC · Medium · Binary Search / Binary Search
-   - https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/
-   - file: `~/learn/goals/dsa-cp/dsa/binary-search/lc-34.py` · log: `python3 tools/plan.py log lc-34 <1-5> <minutes>`
-2. [ ] **Search Insert Position** — LC · Easy · Binary Search / Binary Search
-   - https://leetcode.com/problems/search-insert-position/
-   - file: `~/learn/goals/dsa-cp/dsa/binary-search/lc-35.py` · log: `python3 tools/plan.py log lc-35 <1-5> <minutes>`
+1. [ ] **Maximum Count of Positive Integer and Negative Integer** — LC · Easy · Binary Search / Binary Search
+   - https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/
+   - file: `~/learn/goals/dsa-cp/dsa/binary-search/lc-2529.py` · log: `python3 tools/plan.py log lc-2529 <1-5> <minutes>`
+2. [ ] **Compare Strings by Frequency of the Smallest Character** — LC · Medium · Binary Search / Binary Search
+   - https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/
+   - file: `~/learn/goals/dsa-cp/dsa/binary-search/lc-1170.py` · log: `python3 tools/plan.py log lc-1170 <1-5> <minutes>`
 
 _CP runs every Sunday (one CSES in the fresh slot)._
 
 ## 2. Revision — confidence-due (re-solve from scratch)
 
-- [ ] **Number of Arithmetic Triplets** — c=1 · due 2027-01-01 (shaky)
-  - https://leetcode.com/problems/number-of-arithmetic-triplets/ · log: `python3 tools/plan.py log lc-2367 <1-5> <minutes>`
-- [ ] **Longer Contiguous Segments of Ones than Zeros** — c=1 · due 2027-01-01 (shaky)
-  - https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/ · log: `python3 tools/plan.py log lc-1869 <1-5> <minutes>`
-- [ ] **Sliding Window Maximum** — c=1 · due 2027-01-01 (shaky)
-  - https://leetcode.com/problems/sliding-window-maximum/ · log: `python3 tools/plan.py log stack-sliding-window-max <1-5> <minutes>`
-- [ ] **Largest Rectangle in Histogram** — c=2 · due 2027-01-01 (shaky)
-  - https://leetcode.com/problems/largest-rectangle-in-histogram/ · log: `python3 tools/plan.py log stack-largest-rectangle <1-5> <minutes>`
+_Nothing due today — confidence intervals reschedule automatically._
 
 ---
 **Rules**

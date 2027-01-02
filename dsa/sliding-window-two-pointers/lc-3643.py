@@ -1,5 +1,5 @@
 # Problem: Flip Square Submatrix Vertically | Source: LC | Pattern: Sliding Window & Two Pointers / Single-Sequence Two Pointers
-# Solved: 2026-12-26 | Confidence: 3 | Time: 15 min
+# Solved: 2027-01-02 | Confidence: 3 | Time: 10 min
 # 
 # MY INSIGHT (my words, 1-2 lines):
 # defune the x_end, y_end, and y_start, then use two while loops to swap the elements in the submatrix vertically.

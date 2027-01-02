@@ -1,5 +1,5 @@
 # Problem: Reverse Prefix of Word | Source: LC | Pattern: Sliding Window & Two Pointers / Single-Sequence Two Pointers
-# Solved: 2026-12-26 | Confidence: 3 | Time: 15 min
+# Solved: 2027-01-02 | Confidence: 4 | Time: 5 min
 #
 # MY INSIGHT (my words, 1-2 lines):
 # slice the string up to the first occurrence of the character, reverse that slice, and concatenate it with the rest of the string.
